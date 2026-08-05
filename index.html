@@ -62,8 +62,8 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Nunito',sans-serif
 .brand-logo{width:76px;height:76px;flex-shrink:0;border:3px solid var(--border2);border-radius:16px;overflow:hidden;background:var(--goldbg);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(100,60,10,.22)}
 .brand-logo img{width:100%;height:100%;object-fit:contain}
 .brand-logo span{font-size:38px}
-.brand-name{font-family:'Playfair Display';font-size:23px;font-weight:900;color:var(--brown);line-height:1.15}
-.brand-sub{font-size:13px;color:var(--text3);letter-spacing:3px;text-transform:uppercase;margin-top:3px;font-weight:700}
+.brand-name{font-family:'Playfair Display';font-size:20px;font-weight:900;color:var(--brown);line-height:1.15;white-space:nowrap}
+.brand-sub{font-size:11px;color:var(--text3);letter-spacing:2px;margin-top:3px;font-weight:700;text-transform:none}
 
 .tv-slogan{
   text-align:center;font-family:'Dancing Script',cursive;
@@ -101,7 +101,7 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Nunito',sans-serif
 .kart-baslik{font-size:11px;font-weight:900;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold2);border-bottom:1.5px solid var(--border);padding-bottom:7px;margin-bottom:9px;display:flex;align-items:center;gap:6px;flex-shrink:0}
 
 /* AKIŞ */
-.akis-list{display:flex;flex-direction:column;gap:4px;flex:1;overflow:hidden}
+.akis-list{display:flex;flex-direction:column;gap:4px;flex:1;overflow-y:auto;scroll-behavior:smooth;scrollbar-width:none}
 .akis-item{display:grid;grid-template-columns:54px 20px 1fr auto;align-items:center;gap:7px;padding:5px 9px;border-radius:8px;border:1.5px solid transparent;transition:all .25s;flex-shrink:0}
 .akis-item.aktif{background:var(--goldbg);border-color:var(--border2)}
 .akis-item.gecti{opacity:.28}
@@ -122,6 +122,7 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Nunito',sans-serif
 .hadis-ic{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
 .hadis-etiket{font-size:10px;font-weight:900;letter-spacing:4px;text-transform:uppercase;color:var(--gold2);display:flex;align-items:center;gap:9px}
 .hadis-etiket::before,.hadis-etiket::after{content:'✦';font-size:8px;opacity:.6}
+.hadis-arapca{font-family:'Amiri',serif;font-size:26px;color:var(--brown);line-height:1.6;text-align:center;direction:rtl;opacity:.85;margin-bottom:6px;font-weight:700}
 .hadis-metin{font-family:'Dancing Script',cursive;font-size:28px;font-weight:700;color:var(--brown);line-height:1.45}
 .hadis-kaynak{font-family:'Amiri',serif;font-size:14px;font-weight:700;color:var(--gold2);font-style:italic;border-top:1.5px solid var(--border);padding-top:6px;width:100%;text-align:center}
 
@@ -140,15 +141,15 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Nunito',sans-serif
 .medya-bar{position:absolute;bottom:0;left:0;height:4px;background:var(--gold2);display:none;transition:width linear}
 
 /* GERİ SAYIM */
-.cd-kart{background:var(--greenbg);border:2px solid rgba(26,92,56,.3);border-radius:14px;padding:11px 14px;text-align:center;box-shadow:var(--sh);flex-shrink:0}
-.cd-sinav{font-family:'Playfair Display';font-size:17px;color:var(--green);font-weight:700;margin-bottom:2px}
-.cd-tarih{font-size:11px;color:var(--text3);font-weight:700;letter-spacing:.5px;margin-bottom:9px}
-.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
-.cd-kutu{background:#fff;border:1.5px solid rgba(26,92,56,.2);border-radius:9px;padding:6px 3px}
-.cd-sayi{font-family:'JetBrains Mono';font-size:28px;font-weight:700;color:var(--green);line-height:1}
-.cd-etiket{font-size:9px;color:var(--text3);font-weight:800;letter-spacing:.5px;text-transform:uppercase}
-.cd-tabs{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
-.cd-tab{font-size:10px;font-weight:800;padding:3px 10px;border-radius:14px;cursor:pointer;border:1.5px solid var(--border);color:var(--text3);background:transparent;font-family:'Nunito';transition:all .2s}
+.cd-kart{background:var(--greenbg);border:2px solid rgba(26,92,56,.3);border-radius:10px;padding:5px 8px;text-align:center;box-shadow:var(--sh);flex-shrink:0}
+.cd-sinav{font-family:'Playfair Display';font-size:12px;color:var(--green);font-weight:700;margin-bottom:1px}
+.cd-tarih{font-size:9px;color:var(--text3);font-weight:700;letter-spacing:.5px;margin-bottom:4px}
+.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:5px}
+.cd-kutu{background:#fff;border:1.5px solid rgba(26,92,56,.2);border-radius:6px;padding:3px 2px}
+.cd-sayi{font-family:'JetBrains Mono';font-size:18px;font-weight:700;color:var(--green);line-height:1}
+.cd-etiket{font-size:8px;color:var(--text3);font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.cd-tabs{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;margin-bottom:4px}
+.cd-tab{font-size:8px;font-weight:800;padding:2px 7px;border-radius:14px;cursor:pointer;border:1.5px solid var(--border);color:var(--text3);background:transparent;font-family:'Nunito';transition:all .2s}
 .cd-tab.aktif{background:var(--green);color:#fff;border-color:var(--green)}
 
 /* NAMAZ */
@@ -160,10 +161,10 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Nunito',sans-serif
 .namaz-satir.aktif .namaz-ad,.namaz-satir.aktif .namaz-saat{color:var(--brown)}
 
 /* MOTİVASYON */
-.mot-kart{flex:1;min-height:0;background:var(--card);border:2px solid var(--border);border-radius:14px;padding:12px 15px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;box-shadow:var(--sh)}
+.mot-kart{flex:0 0 auto;background:var(--card);border:2px solid var(--border);border-radius:8px;padding:5px 10px;display:flex;flex-direction:column;gap:3px;position:relative;box-shadow:var(--sh)}
 .mot-kart::before{content:'"';position:absolute;top:-22px;left:8px;font-family:'Dancing Script';font-size:110px;color:rgba(122,79,15,.06);line-height:1}
-.mot-metin{font-family:'Playfair Display';font-size:14px;font-style:italic;color:var(--text);line-height:1.55;font-weight:700;position:relative;z-index:1}
-.mot-yazar{font-size:12px;color:var(--gold2);font-weight:800;margin-top:8px}
+.mot-metin{font-family:'Playfair Display';font-size:12px;font-style:italic;color:var(--text);line-height:1.4;font-weight:700}
+.mot-yazar{font-size:9px;color:var(--gold2);font-weight:800;margin-top:3px;padding-top:3px;border-top:1px solid var(--border)}
 
 /* GÖREV */
 .gorev-kart{flex-shrink:0;background:var(--card);border:2px solid var(--border);border-radius:14px;padding:10px 14px;box-shadow:var(--sh)}
@@ -190,6 +191,20 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Nunito',sans-serif
 .ticker-oge{font-size:15px;color:rgba(255,248,225,.95);font-weight:700;display:inline-flex;align-items:center;gap:10px}
 .ticker-sep{color:var(--gold2);font-size:9px;opacity:.8}
 .ticker-saat{flex-shrink:0;padding:0 20px;font-family:'JetBrains Mono';font-size:15px;color:var(--goldbg);font-weight:700;border-left:1.5px solid rgba(255,255,255,.25);height:100%;display:flex;align-items:center}
+
+/* Okuma imleci — hafif altın parlaklık */
+
+
+
+/* Osmanlıca dikey kayan animasyon */
+.osm-kayan-wrap{overflow:hidden;position:relative;flex:1;min-height:0}
+.osm-kayan-ic{display:block;padding-bottom:16px}
+@keyframes osmAsagi{
+  0%{transform:translateY(0)}
+  85%{transform:translateY(var(--osm-offset,0px))}
+  86%{transform:translateY(var(--osm-offset,0px))}
+  100%{transform:translateY(0)}
+}
 
 /* ════════════════════════════════════════
    ADMİN
@@ -319,7 +334,7 @@ textarea{resize:vertical;min-height:55px}
         </div>
         <div>
           <div class="brand-name" id="tvAd">FETİH ENDERUN LİSE</div>
-          <div class="brand-sub" id="tvAlt">Okul Katı</div>
+          <div class="brand-sub" id="tvAlt">OKUL KATI • DİJİTAL PANO</div>
         </div>
       </div>
 
@@ -354,11 +369,12 @@ textarea{resize:vertical;min-height:55px}
       </div>
 
       <div class="col-mid">
-        <div class="hadis-kart">
+        <div class="hadis-kart" id="okuma-hadis">
           <div class="hadis-sol">❝</div>
           <div class="hadis-sag">❞</div>
           <div class="hadis-ic">
-            <div class="hadis-etiket">GÜNÜN HADİS-İ ŞERİFİ</div>
+            <div class="hadis-etiket">HAFTANIN HADİS-İ ŞERİFİ</div>
+            <div class="hadis-arapca" id="tvHadisA">…</div>
             <div class="hadis-metin" id="tvHadis">…</div>
             <div class="hadis-kaynak" id="tvHadisK">—</div>
           </div>
@@ -392,15 +408,37 @@ textarea{resize:vertical;min-height:55px}
           </div>
         </div>
 
-        <div class="kart">
-          <div class="kart-baslik">🕌 NAMAZ VAKİTLERİ</div>
-          <div class="namaz-list" id="tvNamaz"></div>
+        <div class="kart" id="okuma-osm" style="display:flex;flex-direction:column;flex:3 1 0;min-height:0">
+          <div class="kart-baslik" style="flex-shrink:0">📜 HAFTANIN HADİSİ — OSMANLICA</div>
+          <div class="osm-kayan-wrap">
+            <div class="osm-kayan-ic" id="tvOsmHadisWrap">
+              <div id="tvOsmHadisA" style="font-family:'Amiri',serif;font-size:21px;font-weight:700;color:var(--brown);direction:rtl;line-height:1.9;text-align:right">—</div>
+            </div>
+          </div>
+          <div id="tvOsmHadisM" style="display:none"></div>
         </div>
-
-        <div class="mot-kart">
-          <div class="kart-baslik" style="margin-bottom:9px">💡 BİLGE SÖZÜ</div>
+        <div class="mot-kart" id="okuma-bilge" style="flex:0 0 auto !important;padding:6px 12px !important;">
+          <div class="kart-baslik" style="margin-bottom:4px;font-size:9px">💡 BİLGE SÖZÜ</div>
           <div class="mot-metin" id="tvMot">…</div>
           <div class="mot-yazar" id="tvMotY">—</div>
+        </div>
+
+        <div class="kart" id="okuma-ing">
+          <div class="kart-baslik">🌍 GÜNÜN İNGİLİZCE KELİMELERİ</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 0">
+            <div style="text-align:center;background:var(--card2);border:1.5px solid var(--border);border-radius:9px;padding:8px 6px">
+              <div id="tvEngKelime" style="font-family:'Playfair Display';font-size:16px;font-weight:900;color:var(--brown);letter-spacing:.5px">—</div>
+              <div id="tvEngTur" style="font-size:11px;color:var(--text3);font-weight:800;margin-top:3px">—</div>
+              <div id="tvEngOrnek" style="font-size:11px;color:var(--text3);font-style:italic;margin-top:4px;line-height:1.5"></div>
+              <div id="tvEngOrnekTur" style="font-size:11px;color:var(--gold2);font-weight:700;margin-top:3px;line-height:1.5"></div>
+            </div>
+            <div style="text-align:center;background:var(--card2);border:1.5px solid var(--border);border-radius:9px;padding:8px 6px">
+              <div id="tvEngKelime2" style="font-family:'Playfair Display';font-size:16px;font-weight:900;color:var(--brown);letter-spacing:.5px">—</div>
+              <div id="tvEngTur2" style="font-size:11px;color:var(--text3);font-weight:800;margin-top:3px">—</div>
+              <div id="tvEngOrnek2" style="font-size:11px;color:var(--text3);font-style:italic;margin-top:4px;line-height:1.5"></div>
+              <div id="tvEngOrnekTur2" style="font-size:11px;color:var(--gold2);font-weight:700;margin-top:3px;line-height:1.5"></div>
+            </div>
+          </div>
         </div>
 
         <div class="gorev-kart">
@@ -414,7 +452,6 @@ textarea{resize:vertical;min-height:55px}
           <div class="gorev-satir"><span class="gorev-numara">1</span><span class="gorev-ad" id="tvY1">—</span></div>
           <div class="gorev-satir"><span class="gorev-numara">2</span><span class="gorev-ad" id="tvY2">—</span></div>
           <div class="gorev-satir"><span class="gorev-numara">3</span><span class="gorev-ad" id="tvY3">—</span></div>
-          <div class="gorev-satir"><span class="gorev-numara">4</span><span class="gorev-ad" id="tvY4">—</span></div>
         </div>
       </div>
     </div>
@@ -456,7 +493,7 @@ textarea{resize:vertical;min-height:55px}
       <div class="a-side-li" onclick="sayfaGoster('yemek',this)"><span class="a-side-ic">🍽️</span>Yemek Listesi</div>
       <div class="a-side-li" onclick="sayfaGoster('sinav',this)"><span class="a-side-ic">🎓</span>Sınav Takvimi</div>
       <div class="a-side-li" onclick="sayfaGoster('gorev',this)"><span class="a-side-ic">👤</span>Günün Görevlileri</div>
-      <div class="a-side-li" onclick="sayfaGoster('namaz',this)"><span class="a-side-ic">🕌</span>Namaz Vakitleri</div>
+      
       <div class="a-side-li" onclick="sayfaGoster('ayar',this)"><span class="a-side-ic">⚙️</span>Ayarlar</div>
     </nav>
 
@@ -519,25 +556,11 @@ textarea{resize:vertical;min-height:55px}
           <p style="font-size:11px;color:var(--at3);margin-bottom:8px;font-weight:700">📁 Yöntem 1 — Dosya Yükle (sadece bu cihazda görünür)</p>
           <div class="m-drop" onclick="document.getElementById('dosyaGir').click()">
             <div class="m-drop-ic">📁</div>
-            <p>Tıklayın — PNG, JPG görsel veya MP4 video (max 50MB)</p>
+            <p>Tıklayın — PNG, JPG, MP4, WebM (limitsiz)</p>
             <input type="file" id="dosyaGir" accept="image/*,video/mp4,video/webm" multiple style="display:none" onchange="medyaYukle(event)">
           </div>
 
-          <!-- YÖNTEM 2: URL ile ekle -->
-          <p style="font-size:11px;color:var(--at3);margin-top:14px;margin-bottom:8px;font-weight:700">🔗 Yöntem 2 — URL ile Ekle (tüm cihazlarda görünür ✓)</p>
-          <p style="font-size:10px;color:var(--at3);margin-bottom:8px">Google Drive, ImgBB veya herhangi bir görsel linkini buraya yapıştırın.</p>
-          <div style="display:flex;gap:8px;margin-bottom:8px">
-            <input type="text" id="medyaUrl" placeholder="https://... (görsel linki)">
-            <button class="btn btn-g btn-sm" onclick="urlIleEkle()" style="white-space:nowrap">+ Ekle</button>
-          </div>
-          <div style="background:var(--ac2);border:1px solid var(--ab2);border-radius:8px;padding:10px;margin-bottom:4px">
-            <p style="font-size:10px;color:var(--at3);font-weight:700;margin-bottom:6px">📌 Google Drive linki nasıl alınır?</p>
-            <p style="font-size:10px;color:var(--at3);line-height:1.6">1. Drive'da görsele tıklayın → Paylaş → "Bağlantıya sahip olan herkes" seçin<br>2. Linki kopyalayın<br>3. Link şöyle görünür: drive.google.com/file/d/<b>DOSYA_ID</b>/view<br>4. Biz otomatik direkt linke çeviririz ✓</p>
-          </div>
-          <div style="background:var(--ac2);border:1px solid var(--ab2);border-radius:8px;padding:10px">
-            <p style="font-size:10px;color:var(--at3);font-weight:700;margin-bottom:6px">📌 ImgBB ile (en kolay):</p>
-            <p style="font-size:10px;color:var(--at3);line-height:1.6">1. <b>imgbb.com</b> adresine gidin<br>2. Görseli yükleyin (ücretsiz, kayıt gerektirmez)<br>3. "Direct link" linkini kopyalayıp buraya yapıştırın ✓</p>
-          </div>
+
 
           <div class="m-grid" id="medyaGrid"></div>
         </div>
@@ -639,7 +662,6 @@ textarea{resize:vertical;min-height:55px}
           </div>
           <div class="f-satir">
             <div class="f-grup"><label class="f-et">3. Kişi</label><input type="text" id="gY3" placeholder="Adı Soyadı"></div>
-            <div class="f-grup"><label class="f-et">4. Kişi</label><input type="text" id="gY4" placeholder="Adı Soyadı"></div>
           </div>
         </div>
         <button class="btn btn-g" onclick="gorevKaydet()">💾 Kaydet & Ekrana Yansıt</button>
@@ -729,36 +751,36 @@ textarea{resize:vertical;min-height:55px}
    VERİ
 ═══════════════════════════════════════════ */
 const HADISLER=[
-  {m:"İlim öğrenmek her Müslümana farzdır.",k:"İbn Mâce, Mukaddime 17"},
-  {m:"Kolaylaştırınız, zorlaştırmayınız; müjdeleyiniz, nefret ettirmeyiniz.",k:"Buhârî, İlim 11"},
-  {m:"Kişi sevdiğiyle beraberdir.",k:"Buhârî, Edeb 96"},
-  {m:"Güzel ahlak en üstün ameller arasındadır.",k:"Ebû Dâvûd, Edeb 7"},
-  {m:"Cennete giden yolda ilim arayan kimseye Allah o yolu kolaylaştırır.",k:"Müslim, Zikir 38"},
-  {m:"Temizlik imanın yarısıdır.",k:"Müslim, Tahâret 1"},
-  {m:"Merhamet etmeyene merhamet edilmez.",k:"Buhârî, Edeb 27"},
-  {m:"Gülümsemen din kardeşine sadakadır.",k:"Tirmizî, Birr 36"},
-  {m:"Kişinin en hayırlısı insanlara en faydalı olandır.",k:"Taberânî"},
-  {m:"Kuvvetli olan güreşte değil, öfke anında kendini tutandır.",k:"Buhârî, Edeb 76"},
-  {m:"Doğruluk iyiliğe, iyilik cennete götürür.",k:"Buhârî, Edeb 69"},
-  {m:"Her amelin değeri niyetiyle ölçülür.",k:"Buhârî, Îman 41"},
-  {m:"Allah işini titizlikle yapanı sever.",k:"Taberânî"},
-  {m:"Sabır yarım imandır, şükür diğer yarısıdır.",k:"Beyhakî"},
-  {m:"Akıllı kişi kendini hesaba çeken ve ölümden sonrası için çalışandır.",k:"Tirmizî, Kıyâmet 25"},
-  {m:"İki günü eşit olan zarardadır.",k:"Münâvî, Feyzü'l-Kadîr"},
-  {m:"Büyüklere saygı, küçüklere şefkat göstermeyenler bizden değildir.",k:"Ebû Dâvûd, Edeb 66"},
-  {m:"Haramdan kaçınmak nafile ibadetten daha faziletlidir.",k:"Taberânî"},
-  {m:"Ana-babaya saygı Allah'a itaatin parçasıdır.",k:"Buhârî, Edeb 1"},
-  {m:"En hayırlı sadaka bilgini paylaşmandır.",k:"Taberânî"},
-  {m:"Sözlerin en hayırlısı az ve öz olandır.",k:"Ebû Dâvûd, Edeb 83"},
-  {m:"Komşusu açken tok yatan bizden değildir.",k:"Hâkim, Müstedrek"},
-  {m:"Dilini tut, evin sana yetsin, günahın için ağla.",k:"Tirmizî, Zühd 60"},
-  {m:"Hesaba çekilmeden önce kendinizi hesaba çekiniz.",k:"Tirmizî, Kıyâmet"},
-  {m:"Bir işi sevgiyle güzel yapan Allah'ın sevgilisidir.",k:"Taberânî"},
-  {m:"Ömrün en hayırlısı Allah'ı zikrederek geçirilendir.",k:"Taberânî"},
-  {m:"Zulüm kıyamet günü zulümatlar olacaktır.",k:"Müslim, Birr 55"},
-  {m:"Güvenilir tüccar peygamberler ve şehitlerle beraberdir.",k:"Tirmizî, Büyü 4"},
-  {m:"Allah'tan haya edin; haya etmenin hakkını verin.",k:"Tirmizî, Kıyâmet 24"},
-  {m:"Mü'minin kalbi yumuşak, kâfirin kalbi taştır.",k:"Buhârî, Tefsîr"},
+  {a:"طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ",m:"İlim öğrenmek her Müslümana farzdır.",k:"İbn Mâce, Mukaddime 17"},
+  {a:"يَسِّرُوا وَلَا تُعَسِّرُوا وَبَشِّرُوا وَلَا تُنَفِّرُوا",m:"Kolaylaştırınız, zorlaştırmayınız; müjdeleyiniz, nefret ettirmeyiniz.",k:"Buhârî, İlim 11"},
+  {a:"الْمَرْءُ مَعَ مَنْ أَحَبَّ",m:"Kişi sevdiğiyle beraberdir.",k:"Buhârî, Edeb 96"},
+  {a:"أَكْمَلُ الْمُؤْمِنِينَ إِيمَانًا أَحْسَنُهُمْ خُلُقًا",m:"Güzel ahlak en üstün ameller arasındadır.",k:"Ebû Dâvûd, Edeb 7"},
+  {a:"مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ طَرِيقًا إِلَى الْجَنَّةِ",m:"Cennete giden yolda ilim arayan kimseye Allah o yolu kolaylaştırır.",k:"Müslim, Zikir 38"},
+  {a:"الطَّهُورُ شَطْرُ الْإِيمَانِ",m:"Temizlik imanın yarısıdır.",k:"Müslim, Tahâret 1"},
+  {a:"لَا يَرْحَمُ اللَّهُ مَنْ لَا يَرْحَمُ النَّاسَ",m:"Merhamet etmeyene merhamet edilmez.",k:"Buhârî, Edeb 27"},
+  {a:"تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ صَدَقَةٌ",m:"Gülümsemen din kardeşine sadakadır.",k:"Tirmizî, Birr 36"},
+  {a:"خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ",m:"Kişinin en hayırlısı insanlara en faydalı olandır.",k:"Taberânî"},
+  {a:"لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ",m:"Kuvvetli olan güreşte değil, öfke anında kendini tutandır.",k:"Buhârî, Edeb 76"},
+  {a:"عَلَيْكُمْ بِالصِّدْقِ فَإِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ",m:"Doğruluk iyiliğe, iyilik cennete götürür.",k:"Buhârî, Edeb 69"},
+  {a:"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",m:"Her amelin değeri niyetiyle ölçülür.",k:"Buhârî, Îman 41"},
+  {a:"إِنَّ اللَّهَ يُحِبُّ إِذَا عَمِلَ أَحَدُكُمْ عَمَلًا أَنْ يُتْقِنَهُ",m:"Allah işini titizlikle yapanı sever.",k:"Taberânî"},
+  {a:"الصَّبْرُ نِصْفُ الْإِيمَانِ وَالشُّكْرُ نِصْفُهُ",m:"Sabır yarım imandır, şükür diğer yarısıdır.",k:"Beyhakî"},
+  {a:"الْكَيِّسُ مَنْ دَانَ نَفْسَهُ وَعَمِلَ لِمَا بَعْدَ الْمَوْتِ",m:"Akıllı kişi kendini hesaba çeken ve ölümden sonrası için çalışandır.",k:"Tirmizî, Kıyâmet 25"},
+  {a:"مَنِ اسْتَوَى يَوْمَاهُ فَهُوَ مَغْبُونٌ",m:"İki günü eşit olan zarardadır.",k:"Münâvî, Feyzü'l-Kadîr"},
+  {a:"لَيْسَ مِنَّا مَنْ لَمْ يُجِلَّ كَبِيرَنَا وَيَرْحَمْ صَغِيرَنَا",m:"Büyüklere saygı, küçüklere şefkat göstermeyenler bizden değildir.",k:"Ebû Dâvûd, Edeb 66"},
+  {a:"تَرْكُ الْحَرَامِ أَفْضَلُ مِنَ الِاجْتِهَادِ",m:"Haramdan kaçınmak nafile ibadetten daha faziletlidir.",k:"Taberânî"},
+  {a:"رِضَا اللَّهِ فِي رِضَا الْوَالِدَيْنِ",m:"Ana-babaya saygı Allah'a itaatin parçasıdır.",k:"Buhârî, Edeb 1"},
+  {a:"أَفْضَلُ الصَّدَقَةِ أَنْ يَتَعَلَّمَ الْمَرْءُ عِلْمًا ثُمَّ يُعَلِّمَهُ",m:"En hayırlı sadaka bilgini paylaşmandır.",k:"Taberânî"},
+  {a:"خَيْرُ الْكَلَامِ مَا قَلَّ وَدَلَّ",m:"Sözlerin en hayırlısı az ve öz olandır.",k:"Ebû Dâvûd, Edeb 83"},
+  {a:"لَيْسَ الْمُؤْمِنُ الَّذِي يَشْبَعُ وَجَارُهُ جَائِعٌ",m:"Komşusu açken tok yatan bizden değildir.",k:"Hâkim, Müstedrek"},
+  {a:"احْفَظْ لِسَانَكَ وَلْيَسَعْكَ بَيْتُكَ وَابْكِ عَلَى خَطِيئَتِكَ",m:"Dilini tut, evin sana yetsin, günahın için ağla.",k:"Tirmizî, Zühd 60"},
+  {a:"حَاسِبُوا أَنْفُسَكُمْ قَبْلَ أَنْ تُحَاسَبُوا",m:"Hesaba çekilmeden önce kendinizi hesaba çekiniz.",k:"Tirmizî, Kıyâmet"},
+  {a:"إِنَّ اللَّهَ يُحِبُّ مَنْ إِذَا عَمِلَ عَمَلًا أَحَبَّهُ",m:"Bir işi sevgiyle güzel yapan Allah'ın sevgilisidir.",k:"Taberânî"},
+  {a:"أَفْضَلُ الْعُمُرِ مَا كَانَ فِي ذِكْرِ اللَّهِ",m:"Ömrün en hayırlısı Allah'ı zikrederek geçirilendir.",k:"Taberânî"},
+  {a:"الظُّلْمُ ظُلُمَاتٌ يَوْمَ الْقِيَامَةِ",m:"Zulüm kıyamet günü zulümatlar olacaktır.",k:"Müslim, Birr 55"},
+  {a:"التَّاجِرُ الصَّدُوقُ الْأَمِينُ مَعَ النَّبِيِّينَ وَالشُّهَدَاءِ",m:"Güvenilir tüccar peygamberler ve şehitlerle beraberdir.",k:"Tirmizî, Büyü 4"},
+  {a:"اسْتَحْيُوا مِنَ اللَّهِ حَقَّ الْحَيَاءِ",m:"Allah'tan haya edin; haya etmenin hakkını verin.",k:"Tirmizî, Kıyâmet 24"},
+  {a:"قَلْبُ الْمُؤْمِنِ رَطْبٌ وَقَلْبُ الْكَافِرِ صُلْبٌ",m:"Mü'minin kalbi yumuşak, kâfirin kalbi taştır.",k:"Buhârî, Tefsîr"},
 ];
 const BILGE=[
   {m:"Bilmediğini bilmek bilginin başlangıcıdır.",y:"Sokrates"},
@@ -801,7 +823,7 @@ const p2=n=>String(n).padStart(2,'0');
 const gunNo=d=>Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
 
 let V={
-  ad:'FETİH ENDERUN LİSE', alt:'Okul Katı',
+  ad:'FETİH ENDERUN LİSE', alt:'OKUL KATI • DİJİTAL PANO',
   slogan:'Hayali Büyük Olanların Yeri',
   ikon:'🏫', logo:null,
   hava:{ic:'🌤️',si:'--°',du:'Yükleniyor'},
@@ -810,19 +832,7 @@ let V={
     {n:'Öğle',t:'13:05'},{n:'İkindi',t:'17:02'},
     {n:'Akşam',t:'20:18'},{n:'Yatsı',t:'21:45'},
   ],
-  akis:[
-    {s:'08:30',a:'Sabah Yoklaması',i:'🏫'},
-    {s:'09:00',a:'Etüt',i:'📖'},
-    {s:'10:00',a:'İngilizce',i:'🇬🇧'},
-    {s:'11:00',a:'Matematik',i:'📐'},
-    {s:'12:00',a:'Öğle Yemeği',i:'🍽️'},
-    {s:'13:00',a:'Etüt',i:'📖'},
-    {s:'14:00',a:'Fen Bilimleri',i:'🔬'},
-    {s:'15:00',a:'Spor',i:'⚽'},
-    {s:'16:00',a:'Sosyal Etkinlik',i:'🎭'},
-    {s:'17:00',a:'Akşam Etüdü',i:'📝'},
-    {s:'18:00',a:'Akşam Yoklaması',i:'✅'},
-  ],
+  akis:[],
   duyurular:[
     'Yarınki Türkçe sınavı saat 09:00\'da başlayacaktır.',
     'Veli toplantısı 20 Mayıs Salı 18:30\'da yapılacaktır.',
@@ -881,6 +891,7 @@ function firebaseBaslat(){
       V.medyalar = [...urlMedyalar, ...dosyaMedyalar];
       if(!V.logo) V.logo = mevcutLogo;
       if(ekran === 'tv') tvRender();
+      else { tablolariRender(); statsGuncelle(); formlariDoldur(); }
       console.log("Firebase'den veri alindi, ekran guncellendi");
     });
 
@@ -965,7 +976,7 @@ function tik(){
   document.getElementById('tvFSaat').textContent=h+':'+m+':'+s;
   document.getElementById('tvTarih').textContent=now.getDate()+' '+AYLAR[now.getMonth()]+' '+now.getFullYear()+' — '+GUNLER[now.getDay()];
   document.getElementById('siGuncelleme').textContent=h+':'+m+':'+s;
-  cdGuncelle(now); akisVurgula(now); namazVurgula(now);
+  cdGuncelle(now); akisVurgula(now);
 }
 
 /* ═══ HAVA — Open-Meteo Eyüp Sultan ═══ */
@@ -983,6 +994,172 @@ async function havaGetir(){
 }
 
 /* ═══ TV RENDER ═══ */
+
+/* ═══ GÜNLÜK KELİMELER ═══ */
+const ING_KELIMELER = [
+  {k:"Perseverance",t:"Azim, Kararlılık",o:"Perseverance is the key to success.",ot:"Azim, başarının anahtarıdır."},
+  {k:"Diligence",t:"Çalışkanlık, Gayret",o:"Diligence brings great rewards.",ot:"Çalışkanlık büyük ödüller getirir."},
+  {k:"Ambition",t:"Hırs, Hedef",o:"Ambition drives us forward.",ot:"Hedef sahibi olmak bizi ileriye taşır."},
+  {k:"Integrity",t:"Dürüstlük, Erdem",o:"Act with integrity always.",ot:"Her zaman dürüstlükle hareket edin."},
+  {k:"Wisdom",t:"Hikmet, Bilgelik",o:"Wisdom comes with experience.",ot:"Bilgelik tecrübeyle gelir."},
+  {k:"Resilience",t:"Dayanıklılık, Toparlanma",o:"Show resilience in hard times.",ot:"Zor zamanlarda güçlü olun."},
+  {k:"Gratitude",t:"Şükran, Minnet",o:"Gratitude opens the heart.",ot:"Şükran kalbi açar."},
+  {k:"Courage",t:"Cesaret, Yüreklilik",o:"Courage is not the absence of fear.",ot:"Cesaret, korkunun yokluğu değildir."},
+  {k:"Humility",t:"Alçakgönüllülük",o:"True wisdom comes with humility.",ot:"Gerçek bilgelik alçakgönüllülükle gelir."},
+  {k:"Patience",t:"Sabır, Tahammül",o:"Patience is a virtue.",ot:"Sabır bir erdemdir."},
+  {k:"Discipline",t:"Disiplin, Özdenetim",o:"Discipline leads to excellence.",ot:"Disiplin mükemmelliğe götürür."},
+  {k:"Empathy",t:"Empati, Anlayış",o:"Show empathy to others.",ot:"Başkalarına anlayış gösterin."},
+  {k:"Curiosity",t:"Merak, Araştırma isteği",o:"Curiosity is the engine of learning.",ot:"Merak, öğrenmenin motorudur."},
+  {k:"Excellence",t:"Mükemmellik, Üstünlük",o:"Strive for excellence in all things.",ot:"Her şeyde mükemmelliği hedefleyin."},
+  {k:"Compassion",t:"Merhamet, Şefkat",o:"Compassion makes the world better.",ot:"Merhamet dünyayı daha iyi kılar."},
+  {k:"Persistence",t:"Sebat, Israr",o:"Persistence overcomes all obstacles.",ot:"Sebat tüm engelleri aşar."},
+  {k:"Justice",t:"Adalet, Hakkaniyet",o:"Justice must be served.",ot:"Adalet sağlanmalıdır."},
+  {k:"Sincerity",t:"Samimiyet, İçtenlik",o:"Act with sincerity in all matters.",ot:"Her konuda samimi olun."},
+  {k:"Generosity",t:"Cömertlik, Eli açıklık",o:"Generosity enriches the soul.",ot:"Cömertlik ruhu zenginleştirir."},
+  {k:"Determination",t:"Kararlılık, İrade",o:"Determination leads to achievement.",ot:"Kararlılık başarıya götürür."},
+  {k:"Devotion",t:"Bağlılık, Adanmışlık",o:"Devotion to learning is admirable.",ot:"Öğrenmeye adanmak takdire değerdir."},
+  {k:"Knowledge",t:"Bilgi, İlim",o:"Knowledge is power.",ot:"Bilgi güçtür."},
+  {k:"Respect",t:"Saygı, İtibar",o:"Respect is earned, not given.",ot:"Saygı kazanılır, verilmez."},
+  {k:"Trust",t:"Güven, Emanet",o:"Trust is the foundation of friendship.",ot:"Güven, dostluğun temelidir."},
+  {k:"Vision",t:"Vizyon, Hedef",o:"A clear vision guides your steps.",ot:"Net bir hedef adımlarınıza yön verir."},
+  {k:"Focus",t:"Odaklanma, Konsantrasyon",o:"Focus on your goals every day.",ot:"Her gün hedeflerinize odaklanın."},
+  {k:"Growth",t:"Büyüme, Gelişim",o:"Growth requires effort and time.",ot:"Gelişim çaba ve zaman gerektirir."},
+  {k:"Honor",t:"Onur, Şeref",o:"Act with honor in all situations.",ot:"Her durumda onurlu davranın."},
+  {k:"Balance",t:"Denge, Ölçü",o:"Balance is the key to a good life.",ot:"Denge, iyi bir hayatın anahtarıdır."},
+  {k:"Achievement",t:"Başarı, Kazanım",o:"Every achievement begins with effort.",ot:"Her başarı çabayla başlar."},
+];
+
+const OSM_KELIMELER = [
+  {k:"مكتب",l:"Mekteb",t:"Okul, eğitim yeri",a:""},
+  {k:"عقل",l:"Akl",t:"Akıl, zeka",a:""},
+  {k:"همت",l:"Himmet",t:"Gayret, çalışma azmi",a:""},
+  {k:"نصيحت",l:"Nasihat",t:"Öğüt, tavsiye",a:""},
+  {k:"صبر",l:"Sabr",t:"Sabır, tahammül",a:""},
+  {k:"امانت",l:"Emanet",t:"Güven, tevdi edilen şey",a:""},
+  {k:"ادب",l:"Edeb",t:"Terbiye, nezaket",a:""},
+  {k:"معلم",l:"Muallim",t:"Öğretmen, hoca",a:""},
+  {k:"طالب",l:"Talib",t:"Öğrenci, talip olan",a:""},
+  {k:"كتاب",l:"Kitab",t:"Kitap, yazılı eser",a:""},
+  {k:"فضيلت",l:"Fazilet",t:"Erdem, üstün ahlak",a:""},
+  {k:"محبت",l:"Muhabbet",t:"Sevgi, dostluk",a:""},
+  {k:"خدمت",l:"Hizmet",t:"Hizmet etme, yardım",a:""},
+  {k:"حق",l:"Hak",t:"Hak, doğru olan",a:""},
+  {k:"امل",l:"Emel",t:"Umut, arzu",a:""},
+  {k:"قناعت",l:"Kanaat",t:"Yetinme, az ile yetinmek",a:""},
+  {k:"وفا",l:"Vefa",t:"Sözünde durma, sadakat",a:""},
+  {k:"شكر",l:"Şükr",t:"Şükür, minnet duyma",a:""},
+  {k:"تواضع",l:"Tevazu",t:"Alçakgönüllülük, mütevazılık",a:""},
+  {k:"عزم",l:"Azm",t:"Karar, niyet, azim",a:""},
+  {k:"حكمت",l:"Hikmet",t:"Bilgelik, derin anlayış",a:""},
+  {k:"انصاف",l:"İnsaf",t:"Adalet, hakkaniyet",a:""},
+  {k:"شجاعت",l:"Şecaat",t:"Yiğitlik, cesaret",a:""},
+  {k:"قدرت",l:"Kudret",t:"Güç, iktidar",a:""},
+  {k:"سخاوت",l:"Sehavet",t:"Cömertlik",a:""},
+  {k:"صدق",l:"Sıdk",t:"Doğruluk, dürüstlük",a:""},
+  {k:"ارادت",l:"İradet",t:"İrade, istek",a:""},
+  {k:"نظام",l:"Nizam",t:"Düzen, sistem",a:""},
+  {k:"تدبير",l:"Tedbir",t:"Önlem, planlama",a:""},
+  {k:"مروت",l:"Mürüvvet",t:"Yiğitlik, insanlık erdemi",a:""},
+];
+
+function kelimeRender(){
+  const ing = ING_KELIMELER[gunNo(new Date())%ING_KELIMELER.length];
+  const osm = OSM_KELIMELER[(gunNo(new Date())+7)%OSM_KELIMELER.length];
+  const ke=document.getElementById('tvEngKelime');
+  const kt=document.getElementById('tvEngTur');
+  const ko=document.getElementById('tvEngOrnek');
+  const ok=document.getElementById('tvOsmKelime');
+  const ol=document.getElementById('tvOsmLatin');
+  const ot=document.getElementById('tvOsmTur');
+  if(ke) ke.textContent=ing.k;
+  if(kt) kt.textContent=ing.t;
+  if(ko) ko.textContent='"'+ing.o+'"';
+  const kot=document.getElementById('tvEngOrnekTur');
+  if(kot) kot.textContent=ing.ot?'"'+ing.ot+'"':'';
+  // 2. kelime — bir sonraki
+  const ing2=ING_KELIMELER[(gunNo(new Date())+1)%ING_KELIMELER.length];
+  const ke2=document.getElementById('tvEngKelime2');
+  const kt2=document.getElementById('tvEngTur2');
+  const ko2=document.getElementById('tvEngOrnek2');
+  const kot2=document.getElementById('tvEngOrnekTur2');
+  if(ke2) ke2.textContent=ing2.k;
+  if(kt2) kt2.textContent=ing2.t;
+  if(ko2) ko2.textContent='"'+ing2.o+'"';
+  if(kot2) kot2.textContent=ing2.ot?'"'+ing2.ot+'"':'';
+  if(ok) ok.textContent=osm.k;
+  if(ol) ol.textContent=osm.l;
+  if(ot) ot.textContent=osm.t;
+}
+
+
+const HAFTALIK_HADISLER = [
+  {
+    arapcaK: "إِنَّ صَلَاةَ الْمُرَابِطِ تَعْدِلُ خَمْسَمِائَةِ صَلَاةٍ وَنَفَقَةُ الدِّينَارِ وَالدِّرْهَمِ مِنْهُ أَفْضَلُ مِنْ تِسْعِمِائَةِ دِينَارٍ يُنْفِقُهَا فِي غَيْرِهِ",
+    osm: "مُحَقَّقٌ مُرَابِطِنِنْ بِرْ رَكْعَتْ نَمَازِى بَشْ يُوزْ رَكْعَتْ نَمَازَهْ مُعَادِلْ دِرْ۔ مُرَابِطَهْ بِرْ دِينَارْ وَ دِرْهَمْ نَفَقَه اُوْلَارَقْ وِيرْمَكْ، بَاشْقَسِنَهْ طُوقُوزْ يُوزْ دِينَارْ اِنْفَاقْ اَيْتْمَكْدَنْ دَهَا فَضِيلَتْلِدِرْ",
+    m: "Murabıtın bir rekat namazı, beş yüz rekat namaza denktir. Murabıta bir dinar ve dirhem nafaka vermek, başkasına dokuz yüz dinar infak etmekten daha faziletlidir.",
+    k: "Ebu Ümame (r.a.) — Beyhaki, Şüabü'l-İman"
+  },
+  {
+    arapcaK: "الْعِلْمُ عِلْمَانِ فَعِلْمٌ فِي الْقَلْبِ فَذَلِكَ الْعِلْمُ النَّافِعُ وَعِلْمٌ عَلَى اللِّسَانِ فَذَلِكَ حُجَّةُ اللَّهِ عَلَى ابْنِ آدَمَ",
+    osm: "عِلْمْ اِيكِى قِسِمْدِرْ۔ بِيرِنْجِسِى قَلْبْدَهْ اُوْلَانْ عِلْمْدِرْ كِهْ مَنْفَعَتْلِى اُوْلَانْ عِلْمْ بُوْدُرْ۔ اِيكِنْجِسِى دَهْ دِيلْدَهْ اُوْلَانْ عِلْمْدِرْ۔ بُو قِسِمْ اِيسَهْ اَللّٰهِنْ آدَمْ اَوْغْلِى عَلَيْهِنَهْ دَلِيلْ يِدِرْ",
+    m: "İlim iki kısımdır. Birincisi kalpte olan ilimdir ki menfaatli olan ilim budur. İkincisi dilde olan ilimdir. Bu kısım ise Allah'ın ademoğlu aleyhine delilidir.",
+    k: "Hasan-ı Basri (r.a.) — Suyutî, El Camiu's Sağır"
+  },
+  {
+    arapcaK: "إِنَّ هَذَا الْقُرْآنَ مَأْدُبَةُ اللَّهِ فَاقْبَلُوا مِنْ مَأْدُبَتِهِ مَا اسْتَطَعْتُمْ",
+    osm: "مُحَقَّقٌ كِهْ شُوْ قُرْآنِ كَرِيمْ اَللّٰهُ تَعَالَىٰ نِنْكْ ضِيَافَتِى دِرْ۔ اَوْ حَالْدَهْ آنِنكْ ضِيَافَتِنْدَنْ كُوجُونُزْ يِيتْدِيكِى قَدَرِينِى قَبُولْ اِيدِكِ",
+    m: "Muhakkak ki şu Kur'ân-ı Kerim Allahü Teâlâ'nın ziyafetidir. O halde onun ziyafetinden gücünüz yettiği kadarını kabul edin.",
+    k: "Abdullah (r.a.) — Hâkim, el-Müstedrek"
+  },
+  {
+    arapcaK: "إِنَّ أَبْغَضَ الْكَلَامِ إِلَى اللَّهِ أَنْ يَقُولَ الرَّجُلُ لِلرَّجُلِ اتَّقِ اللَّهَ فَيَقُولَ عَلَيْكَ نَفْسَكَ",
+    osm: "مُحَقَّقٌ اَللّٰهُ تَعَالَىٰ نِنكْ اَكْ چَوْقْ بُغْضْ اِيتْدِيكِى كَلَامْ بِرْ كِيمْسَهْ نِنكْ دِيكَرْ بِيرِينَهْ اَللّٰهْدَنْ قُوْرْقْ دَمَيَسِينَهْ قَارْشِيلِقْ دِيكَرِنِنكْ سَنْ كَنْدِى نَفْسِنَهْ بَاقْ دَمَيَسِيدِرْ",
+    m: "Allahü Teâlâ'nın en çok buğzettiği kelam, bir kimsenin diğerine 'Allah'tan kork' demesine karşılık diğerinin 'Sen kendi nefsine bak' demesidir.",
+    k: "Abdullah (r.a.) — Nesâî, Sünenü'l-Kübrâ"
+  },
+];
+
+function haftaNo(d){
+  const baslangic = new Date(d.getFullYear(), 0, 1);
+  return Math.ceil(((d - baslangic) / 86400000 + baslangic.getDay() + 1) / 7);
+}
+
+function haftalikHadisRender(){
+  const h = HAFTALIK_HADISLER[haftaNo(new Date()) % HAFTALIK_HADISLER.length];
+  // Orta sütun — Arapça + Türkçe
+  const ha = document.getElementById('tvHadisA');
+  const hm = document.getElementById('tvHadis');
+  const hk = document.getElementById('tvHadisK');
+  if(ha) ha.textContent = h.arapcaK;
+  if(hm) hm.textContent = h.m;
+  if(hk) hk.textContent = h.k;
+  // Sağ sütun — Osmanlıca kayan
+  const oa = document.getElementById('tvOsmHadisA');
+  if(oa){
+    oa.textContent = h.osm;
+    // Metin yüklendikten sonra kaydırma miktarını hesapla
+    setTimeout(()=>{
+      const wrap = document.getElementById('tvOsmHadisWrap');
+      const kap = wrap ? wrap.parentElement : null;
+      if(wrap && kap){
+        const asiri = wrap.scrollHeight - kap.clientHeight;
+        if(asiri > 0){
+          wrap.style.setProperty('--osm-offset', '-'+asiri+'px');
+          const sure = Math.max(18, 18 + asiri/12);
+          wrap.style.animationName = 'osmAsagi';
+          wrap.style.animationDuration = sure+'s';
+          wrap.style.animationTimingFunction = 'linear';
+          wrap.style.animationIterationCount = 'infinite';
+        } else {
+          wrap.style.animationName = 'none';
+        }
+      }
+    }, 400);
+  }
+}
+
+
+
 function tvRender(){
   if(V.logo){
     document.getElementById('tvLogoImg').src=V.logo;
@@ -1000,14 +1177,10 @@ function tvRender(){
   document.getElementById('tvWT').textContent=V.hava.si;
   document.getElementById('tvWD').textContent=V.hava.du;
   hadisRender(); bilgeRender(); akisRender(); yemekRender();
-  namazRender(); cdTabsRender(); tickerRender(); gorevRender();
+  cdTabsRender(); tickerRender(); gorevRender(); kelimeRender();
 }
 
-function hadisRender(){
-  const h=HADISLER[gunNo(new Date())%HADISLER.length];
-  document.getElementById('tvHadis').textContent=h.m;
-  document.getElementById('tvHadisK').textContent=h.k;
-}
+function hadisRender(){ haftalikHadisRender(); }
 function bilgeRender(){
   const s=BILGE[(gunNo(new Date())+11)%BILGE.length];
   document.getElementById('tvMot').textContent=s.m;
@@ -1026,13 +1199,20 @@ function akisRender(){
 }
 function akisVurgula(now){
   const cur=now.getHours()*60+now.getMinutes();
-  document.querySelectorAll('.akis-item').forEach((el,i)=>{
+  let aktifIdx=-1;
+  const satirlar=document.querySelectorAll('.akis-item');
+  satirlar.forEach((el,i)=>{
     const[h,m]=el.dataset.s.split(':').map(Number); const start=h*60+m;
     const end=i+1<V.akis.length?(()=>{const[nh,nm]=V.akis[i+1].s.split(':').map(Number);return nh*60+nm})():1440;
     el.classList.remove('aktif','gecti');
-    if(cur>=start&&cur<end)el.classList.add('aktif');
+    if(cur>=start&&cur<end){el.classList.add('aktif');aktifIdx=i;}
     else if(cur>=end)el.classList.add('gecti');
   });
+  // Aktif satiri ortaya kaydir
+  if(aktifIdx>=0 && satirlar[aktifIdx]){
+    const liste=document.getElementById('tvAkis');
+    satirlar[aktifIdx].scrollIntoView({block:'center',behavior:'smooth'});
+  }
 }
 
 function yemekRender(){
@@ -1054,12 +1234,33 @@ function namazRender(){
 function namazVurgula(now){
   const cur=now.getHours()*60+now.getMinutes();
   let ci=-1,cd=9999;
-  document.querySelectorAll('.namaz-satir').forEach((r,i)=>{
+  const satirlar=document.querySelectorAll('.namaz-satir');
+  satirlar.forEach((r,i)=>{
     r.classList.remove('aktif');
     const[h,m]=r.dataset.t.split(':').map(Number); const diff=cur-(h*60+m);
     if(diff>=0&&diff<cd){cd=diff;ci=i;}
   });
-  if(ci>=0)document.querySelectorAll('.namaz-satir')[ci].classList.add('aktif');
+  if(ci>=0) satirlar[ci].classList.add('aktif');
+
+  // Sonraki namaza kalan sure
+  const kalanEl=document.getElementById('tvNamazKalan');
+  if(!kalanEl) return;
+  let sonrakiDak=null, sonrakiAd='';
+  V.namazlar.forEach((n,i)=>{
+    const[h,m]=n.t.split(':').map(Number);
+    const vaktDak=h*60+m;
+    const kalan=vaktDak-cur;
+    if(kalan>0 && (sonrakiDak===null||kalan<sonrakiDak)){
+      sonrakiDak=kalan; sonrakiAd=n.n;
+    }
+  });
+  if(sonrakiDak!==null){
+    const s=Math.floor(sonrakiDak/60), d=sonrakiDak%60;
+    kalanEl.textContent=sonrakiAd+' vaktine '+s+'sa '+d+'dk kaldı';
+    kalanEl.style.display='block';
+  } else {
+    kalanEl.style.display='none';
+  }
 }
 
 function cdTabsRender(){
@@ -1092,7 +1293,7 @@ function tickerRender(){
 function gorevRender(){
   document.getElementById('tvImam').textContent=V.imam||'—';
   document.getElementById('tvMuezzin').textContent=V.muezzin||'—';
-  for(let i=1;i<=4;i++) document.getElementById('tvY'+i).textContent=V.yemekci[i-1]||'—';
+  for(let i=1;i<=3;i++) document.getElementById('tvY'+i).textContent=V.yemekci[i-1]||'—';
 }
 
 /* ═══ MEDYA / SLAYT ═══ */
@@ -1297,8 +1498,7 @@ function urlIleEkle(){
 
 function medyaYukle(e){
   Array.from(e.target.files).forEach(f=>{
-    const maxBoy = f.type.startsWith('video') ? 50*1024*1024 : 8*1024*1024;
-    if(f.size>maxBoy){toast(f.name+' cok buyuk','#ef4444');return;}
+    if(f.size>200*1024*1024) toast('⚠️ Büyük dosya — yükleme yavaş olabilir','#f59e0b');
     const r=new FileReader();
     r.onload=ev=>{
       const video=f.type.startsWith('video');
@@ -1320,7 +1520,7 @@ function medyaSil(i){V.medyalar.splice(i,1);slaytDurdur();medyaAdminRender();sta
 /* AKIŞ — inline düzenleme */
 function renderAkisListe(){
   const liste=document.getElementById('akisListe');
-  if(!liste)return;
+  if(!liste||!liste.offsetParent)return; // görünür değilse atla
   liste.innerHTML=V.akis.map((a,i)=>`
     <div class="akis-satir-admin">
       <input class="akis-inp akis-inp-saat" type="time" value="${a.s}"
@@ -1375,8 +1575,19 @@ function duyuruSil(i){V.duyurular.splice(i,1);tablolariRender();statsGuncelle();
 
 /* YEMEK */
 function yemekEkle(g){
-  const el=document.getElementById('y'+g); const v=el.value.trim(); if(!v)return;
-  V.yemek[g].push(v); el.value=''; tablolariRender(); statsGuncelle(); lsKaydet();
+  const el=document.getElementById('y'+g);
+  if(!el){toast('Input bulunamadi','#ef4444');return;}
+  const v=el.value.trim(); if(!v){toast('Lütfen bir şey yazın','#ef4444');return;}
+  if(!V.yemek[g]) V.yemek[g]=[];
+  V.yemek[g].push(v); el.value='';
+  // Sadece yemek tablosunu güncelle
+  ['k','o','a'].forEach(og=>{
+    const t=document.getElementById('y'+og+'T');
+    if(t) t.innerHTML=(V.yemek[og]||[]).map((y,i)=>
+      `<tr><td style="width:26px"><span class="rozet r-yesil">${i+1}</span></td><td>${y}</td><td style="width:44px"><button class="btn btn-sm btn-r btn-icon" onclick="yemekSil('${og}',${i})">🗑️</button></td></tr>`).join('');
+  });
+  statsGuncelle(); lsKaydet(); yemekRender();
+  toast(v+' eklendi!');
 }
 function yemekSil(g,i){V.yemek[g].splice(i,1);tablolariRender();statsGuncelle();lsKaydet();}
 
@@ -1393,7 +1604,7 @@ function sinavSil(i){V.sinavlar.splice(i,1);if(V.aktifSinav>=V.sinavlar.length)V
 function gorevKaydet(){
   V.imam=document.getElementById('gImam').value.trim();
   V.muezzin=document.getElementById('gMuezzin').value.trim();
-  V.yemekci=[1,2,3,4].map(i=>document.getElementById('gY'+i).value.trim());
+  V.yemekci=[1,2,3].map(i=>document.getElementById('gY'+i).value.trim());
   gorevRender(); lsKaydet(); toast('Görevliler kaydedildi!');
 }
 
