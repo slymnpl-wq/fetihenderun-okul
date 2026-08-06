@@ -839,7 +839,7 @@ let V={
     'Etüt salonu hafta sonu 09:00–17:00 arası açıktır.',
     'Matematik deneme sonuçları ilan panosuna asılmıştır.',
   ],
-  yemek:{k:['Peynir','Zeytin','Domates-Salatalık','Çay'],o:['Ezogelin Çorbası','Tavuk Sote','Bulgur Pilavı'],a:['Mercimek Köftesi','Meyve']},
+  yemek:{k:[],o:[],a:[]},
   sinavlar:[{a:'LGS 2025',t:'2025-06-08'},{a:'YKS 2025',t:'2025-06-14'}],
   aktifSinav:0,
   imam:'',muezzin:'',yemekci:['','','',''],
@@ -1027,6 +1027,35 @@ const ING_KELIMELER = [
   {k:"Honor",t:"Onur, Şeref",o:"Act with honor in all situations.",ot:"Her durumda onurlu davranın."},
   {k:"Balance",t:"Denge, Ölçü",o:"Balance is the key to a good life.",ot:"Denge, iyi bir hayatın anahtarıdır."},
   {k:"Achievement",t:"Başarı, Kazanım",o:"Every achievement begins with effort.",ot:"Her başarı çabayla başlar."},
+  {k:"Dedication",t:"Adanmışlık, Bağlılık",o:"Dedication is the key to mastery.",ot:"Adanmışlık, ustalığın anahtarıdır."},
+  {k:"Excellence",t:"Mükemmellik",o:"Excellence is not a skill, it's an attitude.",ot:"Mükemmellik bir beceri değil, bir tutumdur."},
+  {k:"Integrity",t:"Dürüstlük, Erdem",o:"Integrity is doing right when no one watches.",ot:"Dürüstlük, kimse bakmıyorken doğruyu yapmaktır."},
+  {k:"Mindfulness",t:"Farkındalık, Bilinçlilik",o:"Mindfulness brings clarity to the mind.",ot:"Farkındalık zihne berraklık getirir."},
+  {k:"Perseverance",t:"Azim, Kararlılık",o:"Perseverance turns obstacles into stepping stones.",ot:"Azim engelleri basamaklara dönüştürür."},
+  {k:"Accountability",t:"Sorumluluk, Hesap verebilirlik",o:"Accountability builds trust.",ot:"Sorumluluk güven inşa eder."},
+  {k:"Benevolence",t:"İyilik, Hayırseverlik",o:"Benevolence is the foundation of kindness.",ot:"İyilik, nezaketin temelidir."},
+  {k:"Clarity",t:"Netlik, Açıklık",o:"Clarity of mind leads to clarity of purpose.",ot:"Zihin netliği amaç netliğine götürür."},
+  {k:"Determination",t:"Kararlılık",o:"Determination overcomes all obstacles.",ot:"Kararlılık tüm engelleri aşar."},
+  {k:"Empowerment",t:"Güçlendirme, Yetkilendirme",o:"Empowerment comes from within.",ot:"Güçlenme içten gelir."},
+  {k:"Fortitude",t:"Metanet, Dayanıklılık",o:"Fortitude is the strength to endure.",ot:"Metanet, dayanma gücüdür."},
+  {k:"Generosity",t:"Cömertlik",o:"Generosity of spirit uplifts everyone.",ot:"Ruhun cömertliği herkesi yükseltir."},
+  {k:"Harmony",t:"Uyum, Ahenk",o:"Harmony brings peace to the soul.",ot:"Uyum ruha huzur getirir."},
+  {k:"Innovation",t:"Yenilik, İnovasyon",o:"Innovation drives progress forward.",ot:"Yenilik ilerlemeyi ileriye taşır."},
+  {k:"Loyalty",t:"Sadakat, Bağlılık",o:"Loyalty is a precious virtue.",ot:"Sadakat değerli bir erdemdir."},
+  {k:"Motivation",t:"Motivasyon, İstek",o:"Motivation is the spark that ignites action.",ot:"Motivasyon eylemi ateşleyen kıvılcımdır."},
+  {k:"Nobility",t:"Asalet, Yücelik",o:"True nobility lies in character.",ot:"Gerçek asalet karakterde yatar."},
+  {k:"Optimism",t:"İyimserlik, Umut",o:"Optimism is the fuel of achievement.",ot:"İyimserlik başarının yakıtıdır."},
+  {k:"Prudence",t:"Basiret, Sağduyu",o:"Prudence is the guide of wisdom.",ot:"Basiret, bilgeliğin rehberidir."},
+  {k:"Sincerity",t:"Samimiyet",o:"Sincerity opens doors to the heart.",ot:"Samimiyet kalbin kapılarını açar."},
+  {k:"Tenacity",t:"Azim, Inat",o:"Tenacity is the root of all achievement.",ot:"Azim, tüm başarıların köküdür."},
+  {k:"Valor",t:"Yiğitlik, Cesaret",o:"Valor is not the absence of fear but action despite it.",ot:"Yiğitlik korkunun yokluğu değil, ona rağmen harekettir."},
+  {k:"Willpower",t:"İrade, Azim",o:"Willpower is the bridge between goals and achievement.",ot:"İrade, hedefler ile başarı arasındaki köprüdür."},
+  {k:"Zeal",t:"Şevk, Heves",o:"Zeal without wisdom can be dangerous.",ot:"Bilgeliksiz şevk tehlikeli olabilir."},
+  {k:"Compassion",t:"Merhamet",o:"Compassion sees the best in others.",ot:"Merhamet başkalarındaki en iyiyi görür."},
+  {k:"Diligence",t:"Çalışkanlık",o:"Diligence is the mother of good fortune.",ot:"Çalışkanlık, iyi talih'in anasıdır."},
+  {k:"Earnestness",t:"Ciddiyet, Samimilik",o:"Earnestness is the mark of true character.",ot:"Ciddiyet, gerçek karakterin işaretidir."},
+  {k:"Faithfulness",t:"Sadakat, Güvenilirlik",o:"Faithfulness earns trust over time.",ot:"Sadakat zamanla güven kazanır."},
+  {k:"Graciousness",t:"Nezaket, İncelik",o:"Graciousness is beauty of character.",ot:"Nezaket, karakterin güzelliğidir."},
 ];
 
 const OSM_KELIMELER = [
@@ -1063,8 +1092,9 @@ const OSM_KELIMELER = [
 ];
 
 function kelimeRender(){
-  const ing = ING_KELIMELER[gunNo(new Date())%ING_KELIMELER.length];
-  const osm = OSM_KELIMELER[(gunNo(new Date())+7)%OSM_KELIMELER.length];
+  const bugun = gunNo(new Date());
+  const ing = ING_KELIMELER[(bugun*2)%ING_KELIMELER.length];
+  const osm = OSM_KELIMELER[(bugun+7)%OSM_KELIMELER.length];
   const ke=document.getElementById('tvEngKelime');
   const kt=document.getElementById('tvEngTur');
   const ko=document.getElementById('tvEngOrnek');
@@ -1077,7 +1107,7 @@ function kelimeRender(){
   const kot=document.getElementById('tvEngOrnekTur');
   if(kot) kot.textContent=ing.ot?'"'+ing.ot+'"':'';
   // 2. kelime — bir sonraki
-  const ing2=ING_KELIMELER[(gunNo(new Date())+1)%ING_KELIMELER.length];
+  const ing2=ING_KELIMELER[(bugun*2+1)%ING_KELIMELER.length];
   const ke2=document.getElementById('tvEngKelime2');
   const kt2=document.getElementById('tvEngTur2');
   const ko2=document.getElementById('tvEngOrnek2');
@@ -1160,6 +1190,62 @@ function haftalikHadisRender(){
 
 
 
+
+/* ═══ GÜNLÜK GÖREVLİ LİSTELERİ ═══ */
+const IMAM_MUEZZIN = [
+  {imam:"Mustafa Taha Seki",      muezzin:"Muammer Kenan Yıldırgan"},  // 1.Grup
+  {imam:"Ahmet Kerem Kiremitçi",  muezzin:"Alparslan Fatih Güldoğan"}, // 2.Grup
+  {imam:"Yusuf Soran",            muezzin:"Yaser Umut Özen"},           // 3.Grup
+  {imam:"Ramazan Selim Patır",    muezzin:"Ömer Selman Yıldız"},       // 4.Grup
+  {imam:"Mehmet Eren Korkut",     muezzin:"Süleyman Selim Canki"},      // 5.Grup
+  {imam:"Ahmed Bayezid Yılmaz",   muezzin:"Sıtkı Efe Soyok"},          // 6.Grup
+  {imam:"Ömer Faruk Karais",      muezzin:"Ahmet Faruk Keleş"},         // 7.Grup
+  {imam:"Ahmet Osman Kılıç",      muezzin:"Mehmet Burak Kahraman"},    // 8.Grup
+  {imam:"Enes Ayan",              muezzin:"Ahmet Yüksel Kılıç"},        // 9.Grup
+  {imam:"Ahmet Selim Gülçiçek",   muezzin:"Ahmet Selim Boyraz"},       // 10.Grup
+];
+
+const YEMEKCI_GRUPLARI = [
+  ["Yusuf Soran",         "Sıtkı Efe Soyok",           "Ahmet Kerem Kiremitçi"],  // 1.Grup
+  ["Ahmet Osman Kılıç",   "Ahmet Selim Boyraz",         "Ahmet Selim Gülçiçek"],  // 2.Grup
+  ["Ahmet Yüksel Kılıç",  "Alparslan Fatih Güldoğan",   "Enes Ayan"],              // 3.Grup
+  ["Mehmet Burak Kahraman","Mehmed Ali Gerim",           "Mustafa Taha Seki"],      // 4.Grup
+  ["Ömer Faruk Karais",   "Ömer Selman Yıldız",         "Ramazan Selim Patır"],    // 5.Grup
+  ["Ahmed Bayezid Yılmaz","Süleyman Selim Canki",        "Yaser Umut Özen"],        // 6.Grup
+];
+
+// Bugünün grup numarasını hesapla (yıl başından kaçıncı gün)
+function bugunGrupNo(){
+  return (gunNo(new Date()) + 5) % IMAM_MUEZZIN.length; // offset: 6 Ağustos = 4.Grup
+}
+function bugunYemekGrupNo(){
+  return gunNo(new Date()) % YEMEKCI_GRUPLARI.length;
+}
+
+function haftaIciMi(){
+  const gun = new Date().getDay(); // 0=Pazar, 6=Cumartesi
+  return gun >= 1 && gun <= 5;
+}
+
+function gorevleriOtomatikYukle(){
+  if(!haftaIciMi()){
+    // Hafta sonu — görevliler boş
+    V.imam    = '';
+    V.muezzin = '';
+    V.yemekci = ['','',''];
+    return;
+  }
+  // Sadece Firebase'den veri gelmediyse otomatik doldur
+  if(!V.imam){
+    const g = IMAM_MUEZZIN[bugunGrupNo()];
+    V.imam    = g.imam;
+    V.muezzin = g.muezzin;
+  }
+  if(!V.yemekci || !V.yemekci[0]){
+    V.yemekci = YEMEKCI_GRUPLARI[bugunYemekGrupNo()];
+  }
+}
+
 function tvRender(){
   if(V.logo){
     document.getElementById('tvLogoImg').src=V.logo;
@@ -1177,7 +1263,7 @@ function tvRender(){
   document.getElementById('tvWT').textContent=V.hava.si;
   document.getElementById('tvWD').textContent=V.hava.du;
   hadisRender(); bilgeRender(); akisRender(); yemekRender();
-  cdTabsRender(); tickerRender(); gorevRender(); kelimeRender();
+  gorevleriOtomatikYukle(); cdTabsRender(); tickerRender(); gorevRender(); kelimeRender();
 }
 
 function hadisRender(){ haftalikHadisRender(); }
@@ -1498,7 +1584,8 @@ function urlIleEkle(){
 
 function medyaYukle(e){
   Array.from(e.target.files).forEach(f=>{
-    if(f.size>200*1024*1024) toast('⚠️ Büyük dosya — yükleme yavaş olabilir','#f59e0b');
+    if(f.type.startsWith('image') && f.size>30*1024*1024){toast(f.name+' max 30MB olmalı (görsel)','#ef4444');return;}
+    if(f.size>200*1024*1024) toast('⚠️ Büyük video — yükleme yavaş olabilir','#f59e0b');
     const r=new FileReader();
     r.onload=ev=>{
       const video=f.type.startsWith('video');
