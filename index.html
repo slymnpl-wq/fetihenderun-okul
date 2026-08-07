@@ -568,7 +568,8 @@ textarea{resize:vertical;min-height:55px}
           <h3>Kontrol</h3>
           <div style="display:flex;gap:8px">
             <button class="btn btn-g" onclick="slaytBaslat()">▶ Slayt Başlat</button>
-            <button class="btn btn-o" onclick="medyaTemizle()">🗑️ Ekranı Temizle</button>
+            <button class="btn btn-o" onclick="medyaTemizle()">🖥️ Ekranı Temizle</button>
+            <button class="btn btn-r" onclick="tumMedyalariSil()">🗑️ Tümünü Sil</button>
           </div>
         </div>
       </div>
@@ -926,13 +927,21 @@ function lsKaydet(){
 }
 
 function lsYukle(){
-  // Firebase dinleyici zaten var (fbRef.on), bu fonksiyon ilk yüklemede çağrılır
-  // Medyaları localStorage'dan yükle (Firebase'e sığmıyorsa oraya gider)
+  // Medyaları localStorage'dan yükle — bozuk veri varsa temizle
   try{
-    const medyaRaw = localStorage.getItem('etut-medya');
-    if(medyaRaw) V.medyalar = JSON.parse(medyaRaw);
-  }catch(e){}
-  return false; // Firebase async olarak güncelleyecek
+    const medyaRaw = localStorage.getItem('etut-medya-dosya') || localStorage.getItem('etut-medya');
+    if(medyaRaw){
+      const dosyalar = JSON.parse(medyaRaw);
+      V.medyalar = dosyalar.filter(m=>m && m.d && m.d.startsWith('data:'));
+      // Standart key'e taşı
+      localStorage.setItem('etut-medya-dosya', JSON.stringify(V.medyalar));
+      localStorage.removeItem('etut-medya');
+    }
+  }catch(e){
+    localStorage.removeItem('etut-medya-dosya');
+    localStorage.removeItem('etut-medya');
+  }
+  return false;
 }
 function olcekle(){
   const oranli = 1920/1080;
@@ -1520,6 +1529,21 @@ function medyaTemizle(){
   document.getElementById('mAlt').style.display='none';
   toast('Ekran temizlendi.');
 }
+
+function tumMedyalariSil(){
+  V.medyalar=[];
+  slaytDurdur();
+  // localStorage'daki tüm medyayı sil
+  try{
+    localStorage.removeItem('etut-medya-dosya');
+    localStorage.removeItem('etut-medya');
+  }catch(e){}
+  medyaAdminRender();
+  statsGuncelle();
+  medyaTemizle();
+  lsKaydet();
+  toast('Tüm görseller silindi!');
+}
 function aralikGuncelle(){
   V.medyaAralik=parseInt(document.getElementById('aralik').value)||8000; lsKaydet();
   if(slaytTimer){slaytDurdur();slaytBaslat();}
@@ -1636,7 +1660,23 @@ function medyaYukle(e){
     toast('Görsel(ler) yüklendi!');
   },400);
 }
-function medyaSil(i){V.medyalar.splice(i,1);slaytDurdur();medyaAdminRender();statsGuncelle();medyaTemizle();lsKaydet();}
+function medyaSil(i){
+  V.medyalar.splice(i,1);
+  slaytDurdur();
+  medyaAdminRender();
+  statsGuncelle();
+  medyaTemizle();
+  // localStorage'ı da güncelle
+  try{
+    if(V.medyalar.length === 0){
+      localStorage.removeItem('etut-medya-dosya');
+    } else {
+      const dosyalar = V.medyalar.filter(m=>m.tip!=='url');
+      localStorage.setItem('etut-medya-dosya', JSON.stringify(dosyalar));
+    }
+  }catch(e){}
+  lsKaydet();
+}
 
 /* AKIŞ — inline düzenleme */
 function renderAkisListe(){
