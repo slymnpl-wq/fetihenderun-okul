@@ -1214,12 +1214,43 @@ const YEMEKCI_GRUPLARI = [
   ["Ahmed Bayezid Yılmaz","Süleyman Selim Canki",        "Yaser Umut Özen"],        // 6.Grup
 ];
 
-// Bugünün grup numarasını hesapla (yıl başından kaçıncı gün)
+// Hafta içi gün sayısını hesapla — referans: 7 Ağustos 2026 Cuma = 5.Grup (index 4)
+function haftaIciGunFarki(){
+  const referans = new Date(2026, 7, 7); // 7 Ağustos 2026 (ay 0'dan başlar)
+  const bugun = new Date();
+  bugun.setHours(0,0,0,0);
+  referans.setHours(0,0,0,0);
+  
+  // Bugün hafta sonu ise en son hafta içi gününe git
+  let hedef = new Date(bugun);
+  while(hedef.getDay() === 0 || hedef.getDay() === 6){
+    hedef.setDate(hedef.getDate() - 1);
+  }
+  
+  // Referanstan hedefe kadar hafta içi gün sayısı
+  let fark = 0;
+  let gun = new Date(referans);
+  if(hedef >= referans){
+    while(gun < hedef){
+      gun.setDate(gun.getDate() + 1);
+      if(gun.getDay() >= 1 && gun.getDay() <= 5) fark++;
+    }
+  } else {
+    while(gun > hedef){
+      gun.setDate(gun.getDate() - 1);
+      if(gun.getDay() >= 1 && gun.getDay() <= 5) fark--;
+    }
+  }
+  return fark;
+}
+
 function bugunGrupNo(){
-  return (gunNo(new Date()) + 5) % IMAM_MUEZZIN.length; // offset: 6 Ağustos = 4.Grup
+  const REFERANS_IMAM = 4; // 7 Ağustos = 5.Grup (index 4)
+  return ((REFERANS_IMAM + haftaIciGunFarki()) % IMAM_MUEZZIN.length + IMAM_MUEZZIN.length) % IMAM_MUEZZIN.length;
 }
 function bugunYemekGrupNo(){
-  return gunNo(new Date()) % YEMEKCI_GRUPLARI.length;
+  const REFERANS_YEMEK = 4; // 7 Ağustos = 5.Grup (index 4)
+  return ((REFERANS_YEMEK + haftaIciGunFarki()) % YEMEKCI_GRUPLARI.length + YEMEKCI_GRUPLARI.length) % YEMEKCI_GRUPLARI.length;
 }
 
 function haftaIciMi(){
@@ -1235,14 +1266,17 @@ function gorevleriOtomatikYukle(){
     V.yemekci = ['','',''];
     return;
   }
-  // Sadece Firebase'den veri gelmediyse otomatik doldur
-  if(!V.imam){
-    const g = IMAM_MUEZZIN[bugunGrupNo()];
-    V.imam    = g.imam;
-    V.muezzin = g.muezzin;
-  }
-  if(!V.yemekci || !V.yemekci[0]){
-    V.yemekci = YEMEKCI_GRUPLARI[bugunYemekGrupNo()];
+  // Her zaman otomatik listeden al — Firebase'deki eski veriyi yoksay
+  const g = IMAM_MUEZZIN[bugunGrupNo()];
+  V.imam    = g.imam;
+  V.muezzin = g.muezzin;
+  V.yemekci = YEMEKCI_GRUPLARI[bugunYemekGrupNo()];
+  
+  // Firebase'deki eski görevli verisini de temizle
+  if(fbHazir && fbRef){
+    fbRef.child('imam').set('');
+    fbRef.child('muezzin').set('');
+    fbRef.child('yemekci').set(['','','']);
   }
 }
 
