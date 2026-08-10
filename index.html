@@ -198,7 +198,15 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Nunito',sans-serif
 
 /* Osmanlıca dikey kayan animasyon */
 .osm-kayan-wrap{overflow:hidden;position:relative;flex:1;min-height:0}
+.haber-item{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;flex-shrink:0}
+.haber-baslik{font-size:11px;font-weight:900;color:var(--brown);margin-bottom:3px}
+.haber-ozet{font-size:10px;color:var(--text3);line-height:1.5}
+.haber-kaynak{font-size:9px;color:var(--gold2);font-weight:700;margin-top:3px}
 .osm-kayan-ic{display:block;padding-bottom:16px}
+@keyframes haberKay{
+  0%{transform:translateY(0)}
+  100%{transform:translateY(-50%)}
+}
 @keyframes osmAsagi{
   0%{transform:translateY(0)}
   85%{transform:translateY(var(--osm-offset,0px))}
@@ -414,7 +422,15 @@ textarea{resize:vertical;min-height:55px}
 
 /* Osmanlıca dikey kayan animasyon */
 .osm-kayan-wrap{overflow:hidden;position:relative;flex:1;min-height:0}
+.haber-item{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;flex-shrink:0}
+.haber-baslik{font-size:11px;font-weight:900;color:var(--brown);margin-bottom:3px}
+.haber-ozet{font-size:10px;color:var(--text3);line-height:1.5}
+.haber-kaynak{font-size:9px;color:var(--gold2);font-weight:700;margin-top:3px}
 .osm-kayan-ic{display:block;padding-bottom:16px}
+@keyframes haberKay{
+  0%{transform:translateY(0)}
+  100%{transform:translateY(-50%)}
+}
 @keyframes osmAsagi{
   0%{transform:translateY(0)}
   85%{transform:translateY(var(--osm-offset,0px))}
@@ -579,8 +595,15 @@ textarea{resize:vertical;min-height:55px}
           <div class="akis-list" id="tvAkis"></div>
         </div>
         <div class="kart" style="flex-shrink:0">
-          <div class="kart-baslik">🍽️ YEMEK</div>
-          <div class="yemek-liste" id="tvYemek"></div>
+          <div class="kart-baslik">🕌 GÜNÜN İMAM & MÜEZZİNİ</div>
+          <div class="gorev-satir"><span class="gorev-etiket">İmam</span><span class="gorev-ad" id="tvImam">—</span></div>
+          <div class="gorev-satir"><span class="gorev-etiket">Müezzin</span><span class="gorev-ad" id="tvMuezzin">—</span></div>
+        </div>
+        <div class="kart" style="flex-shrink:0">
+          <div class="kart-baslik">🍳 GÜNÜN YEMEKÇİLERİ</div>
+          <div class="gorev-satir"><span class="gorev-numara">1</span><span class="gorev-ad" id="tvY1">—</span></div>
+          <div class="gorev-satir"><span class="gorev-numara">2</span><span class="gorev-ad" id="tvY2">—</span></div>
+          <div class="gorev-satir"><span class="gorev-numara">3</span><span class="gorev-ad" id="tvY3">—</span></div>
         </div>
       </div>
 
@@ -657,17 +680,9 @@ textarea{resize:vertical;min-height:55px}
           </div>
         </div>
 
-        <div class="gorev-kart">
-          <div class="kart-baslik">🕌 GÜNÜN İMAM & MÜEZZİNİ</div>
-          <div class="gorev-satir"><span class="gorev-etiket">İmam</span><span class="gorev-ad" id="tvImam">—</span></div>
-          <div class="gorev-satir"><span class="gorev-etiket">Müezzin</span><span class="gorev-ad" id="tvMuezzin">—</span></div>
-        </div>
-
-        <div class="gorev-kart">
-          <div class="kart-baslik">🍳 GÜNÜN YEMEKÇİLERİ</div>
-          <div class="gorev-satir"><span class="gorev-numara">1</span><span class="gorev-ad" id="tvY1">—</span></div>
-          <div class="gorev-satir"><span class="gorev-numara">2</span><span class="gorev-ad" id="tvY2">—</span></div>
-          <div class="gorev-satir"><span class="gorev-numara">3</span><span class="gorev-ad" id="tvY3">—</span></div>
+        <div class="kart flex1" style="display:flex;flex-direction:column;min-height:0">
+          <div class="kart-baslik" style="flex-shrink:0">📰 GÜNCEL HABERLER</div>
+          <div id="tvHaberBant" style="flex:1;min-height:0;opacity:1;transition:opacity .5s ease;overflow:hidden"></div>
         </div>
       </div>
     </div>
@@ -706,6 +721,7 @@ textarea{resize:vertical;min-height:55px}
       <div class="a-side-li" onclick="sayfaGoster('medya',this)"><span class="a-side-ic">🖼️</span>Medya / Sonuçlar</div>
       <div class="a-side-li" onclick="sayfaGoster('akis',this)"><span class="a-side-ic">📋</span>Günlük Akış</div>
       <div class="a-side-li" onclick="sayfaGoster('duyuru',this)"><span class="a-side-ic">📢</span>Duyurular</div>
+      <div class="a-side-li" onclick="sayfaGoster('haber',this)"><span class="a-side-ic">📰</span>Günlük Haberler</div>
       <div class="a-side-li" onclick="sayfaGoster('yemek',this)"><span class="a-side-ic">🍽️</span>Yemek Listesi</div>
       <div class="a-side-li" onclick="sayfaGoster('sinav',this)"><span class="a-side-ic">🎓</span>Sınav Takvimi</div>
       <div class="a-side-li" onclick="sayfaGoster('gorev',this)"><span class="a-side-ic">👤</span>Günün Görevlileri</div>
@@ -825,6 +841,26 @@ textarea{resize:vertical;min-height:55px}
         </div>
       </div>
 
+      <div class="a-sayfa" id="s-haber">
+        <div class="a-baslikb">Günlük Haberler</div>
+        <div class="a-alt2">Sağ altta akan haber bölümü. Başlık, özet ve kaynak girin.</div>
+        <div class="bolum">
+          <h3>Ekle <button class="btn btn-sm btn-g" onclick="haberEkle()">+ Ekle</button></h3>
+          <div class="f-satir">
+            <div class="f-grup"><label class="f-et">Başlık</label><input type="text" id="hbBaslik" placeholder="Duyuru başlığı"></div>
+          </div>
+          <div class="f-satir">
+            <div class="f-grup"><label class="f-et">Özet</label><textarea id="hbOzet" rows="2" placeholder="Haber veya duyuru metni..."></textarea></div>
+          </div>
+          <div class="f-satir">
+            <div class="f-grup"><label class="f-et">Kaynak (opsiyonel)</label><input type="text" id="hbKaynak" placeholder="Okul Yönetimi"></div>
+          </div>
+        </div>
+        <div class="bolum">
+          <h3>Liste</h3>
+          <table class="tablo"><thead><tr><th>Başlık</th><th>Özet</th><th></th></tr></thead><tbody id="haberT"></tbody></table>
+        </div>
+      </div>
       <div class="a-sayfa" id="s-yemek">
         <div class="a-baslikb">Yemek Listesi</div>
         <div class="a-alt2">Öğün öğün güncelleyin.</div>
@@ -1014,8 +1050,15 @@ textarea{resize:vertical;min-height:55px}
           <div class="akis-list" id="tvAkis"></div>
         </div>
         <div class="kart" style="flex-shrink:0">
-          <div class="kart-baslik">🍽️ YEMEK</div>
-          <div class="yemek-liste" id="tvYemek"></div>
+          <div class="kart-baslik">🕌 GÜNÜN İMAM & MÜEZZİNİ</div>
+          <div class="gorev-satir"><span class="gorev-etiket">İmam</span><span class="gorev-ad" id="tvImam">—</span></div>
+          <div class="gorev-satir"><span class="gorev-etiket">Müezzin</span><span class="gorev-ad" id="tvMuezzin">—</span></div>
+        </div>
+        <div class="kart" style="flex-shrink:0">
+          <div class="kart-baslik">🍳 GÜNÜN YEMEKÇİLERİ</div>
+          <div class="gorev-satir"><span class="gorev-numara">1</span><span class="gorev-ad" id="tvY1">—</span></div>
+          <div class="gorev-satir"><span class="gorev-numara">2</span><span class="gorev-ad" id="tvY2">—</span></div>
+          <div class="gorev-satir"><span class="gorev-numara">3</span><span class="gorev-ad" id="tvY3">—</span></div>
         </div>
       </div>
 
@@ -1092,17 +1135,9 @@ textarea{resize:vertical;min-height:55px}
           </div>
         </div>
 
-        <div class="gorev-kart">
-          <div class="kart-baslik">🕌 GÜNÜN İMAM & MÜEZZİNİ</div>
-          <div class="gorev-satir"><span class="gorev-etiket">İmam</span><span class="gorev-ad" id="tvImam">—</span></div>
-          <div class="gorev-satir"><span class="gorev-etiket">Müezzin</span><span class="gorev-ad" id="tvMuezzin">—</span></div>
-        </div>
-
-        <div class="gorev-kart">
-          <div class="kart-baslik">🍳 GÜNÜN YEMEKÇİLERİ</div>
-          <div class="gorev-satir"><span class="gorev-numara">1</span><span class="gorev-ad" id="tvY1">—</span></div>
-          <div class="gorev-satir"><span class="gorev-numara">2</span><span class="gorev-ad" id="tvY2">—</span></div>
-          <div class="gorev-satir"><span class="gorev-numara">3</span><span class="gorev-ad" id="tvY3">—</span></div>
+        <div class="kart flex1" style="display:flex;flex-direction:column;min-height:0">
+          <div class="kart-baslik" style="flex-shrink:0">📰 GÜNCEL HABERLER</div>
+          <div id="tvHaberBant" style="flex:1;min-height:0;opacity:1;transition:opacity .5s ease;overflow:hidden"></div>
         </div>
       </div>
     </div>
@@ -1141,6 +1176,7 @@ textarea{resize:vertical;min-height:55px}
       <div class="a-side-li" onclick="sayfaGoster('medya',this)"><span class="a-side-ic">🖼️</span>Medya / Sonuçlar</div>
       <div class="a-side-li" onclick="sayfaGoster('akis',this)"><span class="a-side-ic">📋</span>Günlük Akış</div>
       <div class="a-side-li" onclick="sayfaGoster('duyuru',this)"><span class="a-side-ic">📢</span>Duyurular</div>
+      <div class="a-side-li" onclick="sayfaGoster('haber',this)"><span class="a-side-ic">📰</span>Günlük Haberler</div>
       <div class="a-side-li" onclick="sayfaGoster('yemek',this)"><span class="a-side-ic">🍽️</span>Yemek Listesi</div>
       <div class="a-side-li" onclick="sayfaGoster('sinav',this)"><span class="a-side-ic">🎓</span>Sınav Takvimi</div>
       <div class="a-side-li" onclick="sayfaGoster('gorev',this)"><span class="a-side-ic">👤</span>Günün Görevlileri</div>
@@ -1260,6 +1296,26 @@ textarea{resize:vertical;min-height:55px}
         </div>
       </div>
 
+      <div class="a-sayfa" id="s-haber">
+        <div class="a-baslikb">Günlük Haberler</div>
+        <div class="a-alt2">Sağ altta akan haber bölümü. Başlık, özet ve kaynak girin.</div>
+        <div class="bolum">
+          <h3>Ekle <button class="btn btn-sm btn-g" onclick="haberEkle()">+ Ekle</button></h3>
+          <div class="f-satir">
+            <div class="f-grup"><label class="f-et">Başlık</label><input type="text" id="hbBaslik" placeholder="Duyuru başlığı"></div>
+          </div>
+          <div class="f-satir">
+            <div class="f-grup"><label class="f-et">Özet</label><textarea id="hbOzet" rows="2" placeholder="Haber veya duyuru metni..."></textarea></div>
+          </div>
+          <div class="f-satir">
+            <div class="f-grup"><label class="f-et">Kaynak (opsiyonel)</label><input type="text" id="hbKaynak" placeholder="Okul Yönetimi"></div>
+          </div>
+        </div>
+        <div class="bolum">
+          <h3>Liste</h3>
+          <table class="tablo"><thead><tr><th>Başlık</th><th>Özet</th><th></th></tr></thead><tbody id="haberT"></tbody></table>
+        </div>
+      </div>
       <div class="a-sayfa" id="s-yemek">
         <div class="a-baslikb">Yemek Listesi</div>
         <div class="a-alt2">Öğün öğün güncelleyin.</div>
@@ -1497,6 +1553,7 @@ let V={
   aktifSinav:0,
   imam:'',muezzin:'',yemekci:['','','',''],
   medyalar:[],medyaAralik:8000,
+  haberler:[],
 };
 
 /* ═══ EKRAN SCALE — 16:9 sabit oran, hiçbir kaydırma çubuğu yok ═══ */
@@ -1929,6 +1986,100 @@ function gorevleriOtomatikYukle(){
   }
 }
 
+
+/* ═══ RSS HABER SİSTEMİ ═══ */
+let rssHaberler = [];
+let rssIdx = 0;
+let rssTimer = null;
+let rssFetchTimer = null;
+
+// CORS proxy ile RSS çek
+const RSS_PROXY = 'https://api.allorigins.win/get?url=';
+const RSS_KAYNAKLAR = [
+  {url:'https://www.ntv.com.tr/rss', ad:'NTV'},
+  {url:'https://www.ntv.com.tr/spor/rss', ad:'NTV Spor'},
+];
+
+function rssXmlParse(xml, kaynak){
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(xml, 'text/xml');
+  const items = doc.querySelectorAll('item');
+  const haberler = [];
+  items.forEach(item=>{
+    const baslik = item.querySelector('title')?.textContent?.trim() || '';
+    const ozet = (item.querySelector('description')?.textContent?.trim() || '').replace(/<[^>]+>/g,'').substring(0,150);
+    if(baslik) haberler.push({b:baslik, o:ozet, k:kaynak});
+  });
+  return haberler;
+}
+
+async function rssCek(){
+  const yeniHaberler = [];
+  for(const kaynak of RSS_KAYNAKLAR){
+    try{
+      const resp = await fetch(RSS_PROXY + encodeURIComponent(kaynak.url));
+      const json = await resp.json();
+      const haberler = rssXmlParse(json.contents, kaynak.ad);
+      yeniHaberler.push(...haberler);
+    }catch(e){
+      console.warn('RSS çekilemedi:', kaynak.ad, e);
+    }
+  }
+  if(yeniHaberler.length > 0){
+    rssHaberler = yeniHaberler;
+    rssIdx = 0;
+    console.log('RSS güncellendi:', rssHaberler.length, 'haber');
+  }
+}
+
+function haberGoster(){
+  const el = document.getElementById('tvHaberBant');
+  if(!el) return;
+  
+  // Manuel haberler varsa onları da ekle
+  const manuelHaberler = V.haberler || [];
+  const tumHaberler = [...manuelHaberler, ...rssHaberler];
+  
+  if(!tumHaberler.length){
+    el.innerHTML = '<div class="haber-item"><div class="haber-baslik">📡 Haberler Yükleniyor...</div></div>';
+    return;
+  }
+  
+  const h = tumHaberler[rssIdx % tumHaberler.length];
+  
+  // Fade efekti
+  el.style.opacity = '0';
+  el.style.transition = 'opacity .5s ease';
+  setTimeout(()=>{
+    el.innerHTML = `
+      <div class="haber-item" style="height:100%;display:flex;flex-direction:column;justify-content:center">
+        ${h.b ? `<div class="haber-baslik" style="font-size:12px;margin-bottom:6px">📌 ${h.b}</div>` : ''}
+        <div class="haber-ozet" style="font-size:11px;line-height:1.6">${h.o}</div>
+        ${h.k ? `<div class="haber-kaynak" style="margin-top:6px">— ${h.k}</div>` : ''}
+      </div>`;
+    el.style.opacity = '1';
+    rssIdx = (rssIdx + 1) % tumHaberler.length;
+  }, 500);
+}
+
+function haberRender(){
+  // İlk yüklemede göster
+  haberGoster();
+  // 10sn'de bir değiştir
+  if(rssTimer) clearInterval(rssTimer);
+  rssTimer = setInterval(haberGoster, 10000);
+}
+
+async function rssBaslat(){
+  await rssCek();
+  haberRender();
+  // 30 dakikada bir yenile
+  if(rssFetchTimer) clearInterval(rssFetchTimer);
+  rssFetchTimer = setInterval(async()=>{
+    await rssCek();
+  }, 30 * 60 * 1000);
+}
+
 function tvRender(){
   if(V.logo){
     document.getElementById('tvLogoImg').src=V.logo;
@@ -2196,6 +2347,7 @@ function slaytDurdur(){
 function aralikGuncelle(){
   V.medyaAralik=parseInt(document.getElementById('aralik').value)||8000;
   if(slaytTimer){ slaytDurdur(); slaytBaslat(); }
+  lsKaydet();
 }
 
 function medyaTemizle(){
