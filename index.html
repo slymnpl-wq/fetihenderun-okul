@@ -22,19 +22,19 @@
   --at:#e8f0fe;--at2:#94a3b8;--at3:#64748b;
 }
 
-html,body{width:100%;height:100%;overflow:hidden;font-family:'Nunito',sans-serif;background:#000;color:var(--at)}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Nunito',sans-serif;background:#000;color:var(--at);margin:0;padding:0}
 
 /* ════════════════════════════════════════
    TV — 16:9 SABİT TUVAL + SCALE
 ════════════════════════════════════════ */
 #tv-outer{
-  display:none;
+  display:flex;
   width:100vw;height:100vh;
   overflow:hidden;
   background:#000;
   align-items:center;justify-content:center;
 }
-#tv-outer.on{display:flex}
+#tv-outer.on{display:flex} /* her zaman flex */
 
 /* 1920×1080 sabit tuval — JS ile scale edilir */
 #tv-canvas{
@@ -647,7 +647,7 @@ textarea{resize:vertical;min-height:55px}
           </div>
         </div>
 
-        <div class="kart" id="okuma-osm" style="display:flex;flex-direction:column;flex:3 1 0;min-height:0">
+        <div class="kart" id="okuma-osm" style="display:flex;flex-direction:column;flex:1.5 1 0;min-height:0">
           <div class="kart-baslik" style="flex-shrink:0">📜 HAFTANIN HADİSİ — OSMANLICA</div>
           <div class="osm-kayan-wrap">
             <div class="osm-kayan-ic" id="tvOsmHadisWrap">
@@ -680,7 +680,7 @@ textarea{resize:vertical;min-height:55px}
           </div>
         </div>
 
-        <div class="kart flex1" style="display:flex;flex-direction:column;min-height:0">
+        <div class="kart" style="display:flex;flex-direction:column;flex:2 1 0;min-height:0">
           <div class="kart-baslik" style="flex-shrink:0">📰 GÜNCEL HABERLER</div>
           <div id="tvHaberBant" style="flex:1;min-height:0;opacity:1;transition:opacity .5s ease;overflow:hidden"></div>
         </div>
@@ -1005,454 +1005,6 @@ textarea{resize:vertical;min-height:55px}
 /style>
 </head>
 <body>
-
-<!-- ══════════════════════════════
-     TV EKRANI — 1920×1080 sabit tuval, scale ile sığdırılır
-══════════════════════════════ -->
-<div id="tv-outer" class="on">
-  <div id="tv-canvas">
-
-    <!-- HEADER -->
-    <div id="tv-head">
-      <div class="brand">
-        <div class="brand-logo">
-          <span id="tvLogoEmoji">🏫</span>
-          <img id="tvLogoImg" style="display:none" alt="Logo">
-        </div>
-        <div>
-          <div class="brand-name" id="tvAd">FETİH ENDERUN LİSE</div>
-          <div class="brand-sub" id="tvAlt">OKUL KATI • DİJİTAL PANO</div>
-        </div>
-      </div>
-
-      <div class="tv-slogan" id="tvSlogan">Hayali Büyük Olanların Yeri</div>
-
-      <div class="head-right">
-        <div class="weather-box">
-          <div class="wi" id="tvWI">🌤️</div>
-          <div class="wt" id="tvWT">--°</div>
-          <div class="wd" id="tvWD">Yükleniyor</div>
-          <div class="wc">Eyüp Sultan</div>
-        </div>
-        <div class="clock-box">
-          <div class="clock-time" id="tvSaat">00:00</div>
-          <div class="clock-date" id="tvTarih">—</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- GÖVDE -->
-    <div id="tv-body">
-
-      <div class="col-left">
-        <div class="kart flex1">
-          <div class="kart-baslik">📋 GÜNLÜK AKIŞ</div>
-          <div class="akis-list" id="tvAkis"></div>
-        </div>
-        <div class="kart" style="flex-shrink:0">
-          <div class="kart-baslik">🕌 GÜNÜN İMAM & MÜEZZİNİ</div>
-          <div class="gorev-satir"><span class="gorev-etiket">İmam</span><span class="gorev-ad" id="tvImam">—</span></div>
-          <div class="gorev-satir"><span class="gorev-etiket">Müezzin</span><span class="gorev-ad" id="tvMuezzin">—</span></div>
-        </div>
-        <div class="kart" style="flex-shrink:0">
-          <div class="kart-baslik">🍳 GÜNÜN YEMEKÇİLERİ</div>
-          <div class="gorev-satir"><span class="gorev-numara">1</span><span class="gorev-ad" id="tvY1">—</span></div>
-          <div class="gorev-satir"><span class="gorev-numara">2</span><span class="gorev-ad" id="tvY2">—</span></div>
-          <div class="gorev-satir"><span class="gorev-numara">3</span><span class="gorev-ad" id="tvY3">—</span></div>
-        </div>
-      </div>
-
-      <div class="col-mid">
-        <div class="hadis-kart" id="okuma-hadis">
-          <div class="hadis-sol">❝</div>
-          <div class="hadis-sag">❞</div>
-          <div class="hadis-ic">
-            <div class="hadis-etiket">HAFTANIN HADİS-İ ŞERİFİ</div>
-            <div class="hadis-arapca" id="tvHadisA">…</div>
-            <div class="hadis-metin" id="tvHadis">…</div>
-            <div class="hadis-kaynak" id="tvHadisK">—</div>
-          </div>
-        </div>
-        <div class="medya-kart">
-          <div class="medya-bos" id="mBos">
-            <div class="pb">🖼️</div>
-            <p>Sınav Sonucu / Görsel</p>
-            <small>Yönetim → Medya</small>
-          </div>
-          <img class="medya-img" id="mImg0" alt="">
-          <img class="medya-img" id="mImg1" alt="">
-          <video class="medya-video" id="mVideo" autoplay muted playsinline loop style="display:none"></video>
-          <div class="medya-alt" id="mAlt"></div>
-          <div class="medya-sayac" id="mSayac"></div>
-          <div class="medya-bar" id="mBar"></div>
-        </div>
-      </div>
-
-      <div class="col-right">
-        <div class="cd-kart">
-          <div class="kart-baslik" style="border-color:rgba(26,92,56,.2);color:var(--green);justify-content:center;margin-bottom:6px">🎓 SINAV GERİ SAYIM</div>
-          <div class="cd-tabs" id="tvCdTabs"></div>
-          <div class="cd-sinav" id="tvCdAd">—</div>
-          <div class="cd-tarih" id="tvCdTarih">—</div>
-          <div class="cd-grid">
-            <div class="cd-kutu"><div class="cd-sayi" id="cdG">--</div><div class="cd-etiket">Gün</div></div>
-            <div class="cd-kutu"><div class="cd-sayi" id="cdS">--</div><div class="cd-etiket">Saat</div></div>
-            <div class="cd-kutu"><div class="cd-sayi" id="cdD">--</div><div class="cd-etiket">Dak</div></div>
-            <div class="cd-kutu"><div class="cd-sayi" id="cdSn">--</div><div class="cd-etiket">Sn</div></div>
-          </div>
-        </div>
-
-        <div class="kart" id="okuma-osm" style="display:flex;flex-direction:column;flex:3 1 0;min-height:0">
-          <div class="kart-baslik" style="flex-shrink:0">📜 HAFTANIN HADİSİ — OSMANLICA</div>
-          <div class="osm-kayan-wrap">
-            <div class="osm-kayan-ic" id="tvOsmHadisWrap">
-              <div id="tvOsmHadisA" style="font-family:'Amiri',serif;font-size:21px;font-weight:700;color:var(--brown);direction:rtl;line-height:1.9;text-align:right">—</div>
-            </div>
-          </div>
-          <div id="tvOsmHadisM" style="display:none"></div>
-        </div>
-        <div class="mot-kart" id="okuma-bilge" style="flex:0 0 auto !important;padding:6px 12px !important;">
-          <div class="kart-baslik" style="margin-bottom:4px;font-size:9px">💡 BİLGE SÖZÜ</div>
-          <div class="mot-metin" id="tvMot">…</div>
-          <div class="mot-yazar" id="tvMotY">—</div>
-        </div>
-
-        <div class="kart" id="okuma-ing">
-          <div class="kart-baslik">🌍 GÜNÜN İNGİLİZCE KELİMELERİ</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 0">
-            <div style="text-align:center;background:var(--card2);border:1.5px solid var(--border);border-radius:9px;padding:8px 6px">
-              <div id="tvEngKelime" style="font-family:'Playfair Display';font-size:16px;font-weight:900;color:var(--brown);letter-spacing:.5px">—</div>
-              <div id="tvEngTur" style="font-size:11px;color:var(--text3);font-weight:800;margin-top:3px">—</div>
-              <div id="tvEngOrnek" style="font-size:11px;color:var(--text3);font-style:italic;margin-top:4px;line-height:1.5"></div>
-              <div id="tvEngOrnekTur" style="font-size:11px;color:var(--gold2);font-weight:700;margin-top:3px;line-height:1.5"></div>
-            </div>
-            <div style="text-align:center;background:var(--card2);border:1.5px solid var(--border);border-radius:9px;padding:8px 6px">
-              <div id="tvEngKelime2" style="font-family:'Playfair Display';font-size:16px;font-weight:900;color:var(--brown);letter-spacing:.5px">—</div>
-              <div id="tvEngTur2" style="font-size:11px;color:var(--text3);font-weight:800;margin-top:3px">—</div>
-              <div id="tvEngOrnek2" style="font-size:11px;color:var(--text3);font-style:italic;margin-top:4px;line-height:1.5"></div>
-              <div id="tvEngOrnekTur2" style="font-size:11px;color:var(--gold2);font-weight:700;margin-top:3px;line-height:1.5"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="kart flex1" style="display:flex;flex-direction:column;min-height:0">
-          <div class="kart-baslik" style="flex-shrink:0">📰 GÜNCEL HABERLER</div>
-          <div id="tvHaberBant" style="flex:1;min-height:0;opacity:1;transition:opacity .5s ease;overflow:hidden"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TICKER -->
-    <div id="tv-ticker">
-      <div class="ticker-etiket">📡 DUYURULAR</div>
-      <div class="ticker-ic"><div class="ticker-bant" id="tvTicker"></div></div>
-      <div class="ticker-saat" id="tvFSaat">00:00:00</div>
-    </div>
-
-  </div>
-</div>
-
-<!-- ══════════════════════════════
-     ADMİN PANELİ
-══════════════════════════════ -->
-<div id="admin">
-  <div class="a-topbar">
-    <div style="display:flex;align-items:center;gap:10px">
-      <div class="a-logo-ic">🏫</div>
-      <div><div class="a-baslik">Yönetim Paneli</div><div class="a-alt">Fetih Enderun — Okul Katı v5.0</div></div>
-    </div>
-    <div class="a-sagust">
-      <button class="btn btn-o" onclick="tvGoster()">📺 TV Ekranı</button>
-      <button class="btn btn-gr" onclick="hepsiniKaydet()">💾 Kaydet</button>
-      <button class="btn btn-g" onclick="uygulaveGoster()">🚀 Uygula & Yayınla</button>
-    </div>
-  </div>
-
-  <div class="a-body">
-    <nav class="a-side">
-      <div class="a-side-sec">Genel</div>
-      <div class="a-side-li on" onclick="sayfaGoster('anasayfa',this)"><span class="a-side-ic">🏠</span>Ana Sayfa</div>
-      <div class="a-side-sec">İçerik</div>
-      <div class="a-side-li" onclick="sayfaGoster('medya',this)"><span class="a-side-ic">🖼️</span>Medya / Sonuçlar</div>
-      <div class="a-side-li" onclick="sayfaGoster('akis',this)"><span class="a-side-ic">📋</span>Günlük Akış</div>
-      <div class="a-side-li" onclick="sayfaGoster('duyuru',this)"><span class="a-side-ic">📢</span>Duyurular</div>
-      <div class="a-side-li" onclick="sayfaGoster('haber',this)"><span class="a-side-ic">📰</span>Günlük Haberler</div>
-      <div class="a-side-li" onclick="sayfaGoster('yemek',this)"><span class="a-side-ic">🍽️</span>Yemek Listesi</div>
-      <div class="a-side-li" onclick="sayfaGoster('sinav',this)"><span class="a-side-ic">🎓</span>Sınav Takvimi</div>
-      <div class="a-side-li" onclick="sayfaGoster('gorev',this)"><span class="a-side-ic">👤</span>Günün Görevlileri</div>
-      
-      <div class="a-side-li" onclick="sayfaGoster('ayar',this)"><span class="a-side-ic">⚙️</span>Ayarlar</div>
-    </nav>
-
-    <main class="a-main">
-
-      <div class="a-sayfa on" id="s-anasayfa">
-        <div class="a-baslikb">Ana Sayfa</div>
-        <div class="a-alt2">Sistemin genel durumu.</div>
-        <div class="stat-satir">
-          <div class="stat-k"><div class="stat-ikon">🖼️</div><div class="stat-sayi" id="stMedya">0</div><div class="stat-et">Medya</div></div>
-          <div class="stat-k"><div class="stat-ikon">📢</div><div class="stat-sayi" id="stDuyuru">0</div><div class="stat-et">Duyuru</div></div>
-          <div class="stat-k"><div class="stat-ikon">📋</div><div class="stat-sayi" id="stAkis">0</div><div class="stat-et">Akış</div></div>
-          <div class="stat-k"><div class="stat-ikon">🍽️</div><div class="stat-sayi" id="stYemek">0</div><div class="stat-et">Yemek</div></div>
-          <div class="stat-k"><div class="stat-ikon">✅</div><div class="stat-sayi" style="color:var(--agreen);font-size:16px">Aktif</div><div class="stat-et">Sistem</div></div>
-        </div>
-        <div class="bolum">
-          <h3>Hızlı İşlemler</h3>
-          <div class="hizli-grid">
-            <div class="h-btn" onclick="sayfaGoster('medya',null)"><div class="h-ic">🖼️</div><div class="h-et">Görsel Yükle</div></div>
-            <div class="h-btn" onclick="sayfaGoster('gorev',null)"><div class="h-ic">👤</div><div class="h-et">Görevliler</div></div>
-            <div class="h-btn" onclick="sayfaGoster('yemek',null)"><div class="h-ic">🍽️</div><div class="h-et">Yemek</div></div>
-            <div class="h-btn" onclick="sayfaGoster('duyuru',null)"><div class="h-ic">📢</div><div class="h-et">Duyuru</div></div>
-          </div>
-        </div>
-        <div class="bolum">
-          <h3>Sistem</h3>
-          <div class="si-grid">
-            <div>
-              <div class="si-satir"><span class="si-k">Durum</span><span class="si-v" style="color:var(--agreen)">● Aktif</span></div>
-              <div class="si-satir"><span class="si-k">Hava</span><span class="si-v">Open-Meteo</span></div>
-              <div class="si-satir"><span class="si-k">Konum</span><span class="si-v">Eyüp Sultan</span></div>
-            </div>
-            <div>
-              <div class="si-satir"><span class="si-k">Güncelleme</span><span class="si-v" id="siGuncelleme">—</span></div>
-              <div class="si-satir"><span class="si-k">Namaz</span><span class="si-v">Diyanet API</span></div>
-              <div class="si-satir"><span class="si-k">Ekran Modu</span><span class="si-v">16:9 Sabit (Scale)</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="a-sayfa" id="s-medya">
-        <div class="a-baslikb">Medya / Sınav Sonuçları</div>
-        <div class="a-alt2">Görsel yükleyin — birden fazla yüklendiğinde TV'de otomatik sırayla değişir.</div>
-        <div class="bolum">
-          <h3>Görsel Yükle / Ekle</h3>
-          <div class="aralik-satir">
-            <label>Değişim süresi:</label>
-            <select id="aralik" onchange="aralikGuncelle()">
-              <option value="5000">5 sn</option>
-              <option value="8000" selected>8 sn</option>
-              <option value="10000">10 sn</option>
-              <option value="15000">15 sn</option>
-              <option value="20000">20 sn</option>
-              <option value="30000">30 sn</option>
-            </select>
-          </div>
-
-          <!-- YÖNTEM 1: Dosya yükle -->
-          <p style="font-size:11px;color:var(--at3);margin-bottom:8px;font-weight:700">📁 Yöntem 1 — Dosya Yükle (sadece bu cihazda görünür)</p>
-          <div class="m-drop" onclick="document.getElementById('dosyaGir').click()">
-            <div class="m-drop-ic">📁</div>
-            <p>Tıklayın — PNG, JPG (max 10MB) veya MP4/WebM video (max 200MB)</p>
-            <input type="file" id="dosyaGir" accept="image/*,video/mp4,video/webm" multiple style="display:none" onchange="medyaYukle(event)">
-          </div>
-
-
-
-          <div class="m-grid" id="medyaGrid"></div>
-        </div>
-        <div class="bolum">
-          <h3>Kontrol</h3>
-          <div style="display:flex;gap:8px">
-            <button class="btn btn-g" onclick="slaytBaslat()">▶ Slayt Başlat</button>
-            <button class="btn btn-o" onclick="medyaTemizle()">🖥️ Ekranı Temizle</button>
-            <button class="btn btn-r" onclick="tumMedyalariSil()">🗑️ Tümünü Sil</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="a-sayfa" id="s-akis">
-        <div class="a-baslikb">Günlük Akış Programı</div>
-        <div class="a-alt2">Satıra tıklayarak düzenleyin, sürükleyerek sıra değiştirin.</div>
-
-        <!-- YENİ SATIR EKLE -->
-        <div class="bolum">
-          <h3>Yeni Etkinlik Ekle</h3>
-          <div class="f-satir">
-            <div class="f-grup" style="flex:0 0 100px"><label class="f-et">Saat</label><input type="time" id="fSaat" value="08:30"></div>
-            <div class="f-grup"><label class="f-et">Etkinlik Adı</label><input type="text" id="fAd" placeholder="Sabah Yoklaması"></div>
-            <div class="f-grup" style="flex:0 0 80px"><label class="f-et">İkon</label><input type="text" id="fIkon" value="📋"></div>
-            <div style="display:flex;align-items:flex-end"><button class="btn btn-g" onclick="akisEkle()">+ Ekle</button></div>
-          </div>
-        </div>
-
-        <!-- LİSTE — inline düzenleme -->
-        <div class="bolum">
-          <h3>Program Listesi <span style="font-size:10px;color:var(--at3);font-weight:400">— Kaleme tıklayarak düzenleyin</span></h3>
-          <div id="akisListe" style="display:flex;flex-direction:column;gap:6px"></div>
-        </div>
-      </div>
-
-      <div class="a-sayfa" id="s-duyuru">
-        <div class="a-baslikb">Duyurular</div>
-        <div class="a-alt2">Alt bantta kayan duyurular.</div>
-        <div class="bolum">
-          <h3>Ekle <button class="btn btn-sm btn-g" onclick="duyuruEkle()">+ Ekle</button></h3>
-          <div class="f-satir"><div class="f-grup"><textarea id="duyuruMetin" placeholder="Duyuru metni..." rows="2"></textarea></div></div>
-        </div>
-        <div class="bolum">
-          <h3>Liste</h3>
-          <table class="tablo"><thead><tr><th>#</th><th>Duyuru</th><th></th></tr></thead><tbody id="duyuruT"></tbody></table>
-        </div>
-      </div>
-
-      <div class="a-sayfa" id="s-haber">
-        <div class="a-baslikb">Günlük Haberler</div>
-        <div class="a-alt2">Sağ altta akan haber bölümü. Başlık, özet ve kaynak girin.</div>
-        <div class="bolum">
-          <h3>Ekle <button class="btn btn-sm btn-g" onclick="haberEkle()">+ Ekle</button></h3>
-          <div class="f-satir">
-            <div class="f-grup"><label class="f-et">Başlık</label><input type="text" id="hbBaslik" placeholder="Duyuru başlığı"></div>
-          </div>
-          <div class="f-satir">
-            <div class="f-grup"><label class="f-et">Özet</label><textarea id="hbOzet" rows="2" placeholder="Haber veya duyuru metni..."></textarea></div>
-          </div>
-          <div class="f-satir">
-            <div class="f-grup"><label class="f-et">Kaynak (opsiyonel)</label><input type="text" id="hbKaynak" placeholder="Okul Yönetimi"></div>
-          </div>
-        </div>
-        <div class="bolum">
-          <h3>Liste</h3>
-          <table class="tablo"><thead><tr><th>Başlık</th><th>Özet</th><th></th></tr></thead><tbody id="haberT"></tbody></table>
-        </div>
-      </div>
-      <div class="a-sayfa" id="s-yemek">
-        <div class="a-baslikb">Yemek Listesi</div>
-        <div class="a-alt2">Öğün öğün güncelleyin.</div>
-        <div class="bolum">
-          <h3>🌅 Kahvaltı <button class="btn btn-sm btn-g" onclick="yemekEkle('k')">+ Ekle</button></h3>
-          <div class="f-satir"><div class="f-grup"><input type="text" id="yk" placeholder="Peynir Çeşitleri"></div></div>
-          <table class="tablo"><tbody id="ykT"></tbody></table>
-        </div>
-        <div class="bolum">
-          <h3>☀️ Öğle <button class="btn btn-sm btn-g" onclick="yemekEkle('o')">+ Ekle</button></h3>
-          <div class="f-satir"><div class="f-grup"><input type="text" id="yo" placeholder="Ezogelin Çorbası"></div></div>
-          <table class="tablo"><tbody id="yoT"></tbody></table>
-        </div>
-        <div class="bolum">
-          <h3>🌙 Akşam <button class="btn btn-sm btn-g" onclick="yemekEkle('a')">+ Ekle</button></h3>
-          <div class="f-satir"><div class="f-grup"><input type="text" id="ya" placeholder="Mercimek Köftesi"></div></div>
-          <table class="tablo"><tbody id="yaT"></tbody></table>
-        </div>
-      </div>
-
-      <div class="a-sayfa" id="s-sinav">
-        <div class="a-baslikb">Sınav Takvimi</div>
-        <div class="a-alt2">Geri sayım için sınav tarihleri.</div>
-        <div class="bolum">
-          <h3>Ekle <button class="btn btn-sm btn-g" onclick="sinavEkle()">+ Ekle</button></h3>
-          <div class="f-satir">
-            <div class="f-grup"><label class="f-et">Sınav Adı</label><input type="text" id="sAd" placeholder="LGS 2025"></div>
-            <div class="f-grup"><label class="f-et">Tarih</label><input type="date" id="sTarih"></div>
-          </div>
-        </div>
-        <div class="bolum">
-          <h3>Liste</h3>
-          <table class="tablo"><thead><tr><th>Sınav</th><th>Tarih</th><th>Kalan</th><th></th></tr></thead><tbody id="sinavT"></tbody></table>
-        </div>
-      </div>
-
-      <div class="a-sayfa" id="s-gorev">
-        <div class="a-baslikb">Günün Görevlileri</div>
-        <div class="a-alt2">TV'nin sağ alt köşesinde görünür.</div>
-        <div class="bolum">
-          <h3>🕌 İmam ve Müezzin</h3>
-          <div class="f-satir">
-            <div class="f-grup"><label class="f-et">İmam</label><input type="text" id="gImam" placeholder="Adı Soyadı"></div>
-            <div class="f-grup"><label class="f-et">Müezzin</label><input type="text" id="gMuezzin" placeholder="Adı Soyadı"></div>
-          </div>
-        </div>
-        <div class="bolum">
-          <h3>🍳 Yemekçiler (4 Kişi)</h3>
-          <div class="f-satir">
-            <div class="f-grup"><label class="f-et">1. Kişi</label><input type="text" id="gY1" placeholder="Adı Soyadı"></div>
-            <div class="f-grup"><label class="f-et">2. Kişi</label><input type="text" id="gY2" placeholder="Adı Soyadı"></div>
-          </div>
-          <div class="f-satir">
-            <div class="f-grup"><label class="f-et">3. Kişi</label><input type="text" id="gY3" placeholder="Adı Soyadı"></div>
-          </div>
-        </div>
-        <button class="btn btn-g" onclick="gorevKaydet()">💾 Kaydet & Ekrana Yansıt</button>
-      </div>
-
-      <div class="a-sayfa" id="s-namaz">
-        <div class="a-baslikb">Namaz Vakitleri</div>
-        <div class="a-alt2">Diyanet esasına göre otomatik çekilir.</div>
-        <div class="bolum">
-          <h3>Otomatik <span class="rozet r-yesil" id="namazSt">Aktif</span></h3>
-          <div class="f-satir">
-            <div class="f-grup"><label class="f-et">Şehir</label><input type="text" id="nSehir" value="Istanbul"></div>
-            <div class="f-grup"><label class="f-et">Ülke</label><input type="text" id="nUlke" value="Turkey"></div>
-            <div style="display:flex;align-items:flex-end"><button class="btn btn-gr" onclick="namazCek()">🔄 Çek</button></div>
-          </div>
-          <p style="font-size:10px;color:var(--at3)" id="namazNot">api.aladhan.com — method=13 (Diyanet). Sayfa açılışında otomatik.</p>
-        </div>
-        <div class="bolum">
-          <h3>Manuel <label style="display:flex;align-items:center;gap:5px;font-size:10px;cursor:pointer"><input type="checkbox" id="namazM" onchange="namazManuel()" style="width:auto"> Aç</label></h3>
-          <div id="namazMF" style="opacity:.3;pointer-events:none">
-            <div class="f-satir">
-              <div class="f-grup"><label class="f-et">İmsak</label><input type="time" id="pI"></div>
-              <div class="f-grup"><label class="f-et">Güneş</label><input type="time" id="pG"></div>
-              <div class="f-grup"><label class="f-et">Öğle</label><input type="time" id="pO"></div>
-            </div>
-            <div class="f-satir">
-              <div class="f-grup"><label class="f-et">İkindi</label><input type="time" id="pIk"></div>
-              <div class="f-grup"><label class="f-et">Akşam</label><input type="time" id="pA"></div>
-              <div class="f-grup"><label class="f-et">Yatsı</label><input type="time" id="pY"></div>
-            </div>
-            <button class="btn btn-g" onclick="namazManuelKaydet()">💾 Kaydet</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="a-sayfa" id="s-ayar">
-        <div class="a-baslikb">Ayarlar</div>
-        <div class="a-alt2">Kurum bilgileri ve logo.</div>
-        <div class="bolum">
-          <h3>Kurum Logosu</h3>
-          <div class="logo-kutu">
-            <div class="logo-on" id="logoOn"><span>🏫</span></div>
-            <div style="flex:1;display:flex;flex-direction:column;gap:7px">
-              <p style="font-size:10px;color:var(--at3)">Şeffaf PNG logo en iyi görünümü verir. Max 3MB.</p>
-              <div style="display:flex;gap:7px">
-                <div class="dosya-kutu">
-                  <button class="btn btn-g btn-sm">📁 Logo Yükle</button>
-                  <input type="file" accept="image/*" onchange="logoYukle(event)">
-                </div>
-                <button class="btn btn-o btn-sm" onclick="logoKaldir()">🗑️ Kaldır</button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="bolum">
-          <h3>Kurum Bilgisi</h3>
-          <div class="f-satir">
-            <div class="f-grup"><label class="f-et">Kurum Adı</label><input type="text" id="aAd"></div>
-            <div class="f-grup"><label class="f-et">Alt Başlık</label><input type="text" id="aAlt"></div>
-          </div>
-          <div class="f-satir">
-            <div class="f-grup"><label class="f-et">Slogan</label><input type="text" id="aSlogan"></div>
-            <div class="f-grup" style="flex:0 0 80px"><label class="f-et">Yedek İkon</label><input type="text" id="aIkon"></div>
-          </div>
-          <button class="btn btn-g" onclick="ayarKaydet()">💾 Kaydet</button>
-        </div>
-        <div class="bolum">
-          <h3>Hava Durumu (Manuel)</h3>
-          <div class="f-satir">
-            <div class="f-grup"><label class="f-et">Sıcaklık</label><input type="text" id="hSic" placeholder="22°C"></div>
-            <div class="f-grup"><label class="f-et">Durum</label><input type="text" id="hDur" placeholder="Açık"></div>
-            <div class="f-grup" style="flex:0 0 75px"><label class="f-et">İkon</label><input type="text" id="hIkon" placeholder="☀️"></div>
-          </div>
-          <button class="btn btn-g" onclick="havaKaydet()">💾 Kaydet</button>
-        </div>
-      </div>
-
-    </main>
-  </div>
-</div>
-
-<button class="btn btn-o btn-sm" id="toggleBtn" onclick="goruntuDegistir()">⚙️ Yönetim</button>
-<div class="toast" id="toast">✅</div>
 
 <script>
 
@@ -1993,42 +1545,58 @@ let rssIdx = 0;
 let rssTimer = null;
 let rssFetchTimer = null;
 
-// CORS proxy ile RSS çek
-const RSS_PROXY = 'https://api.allorigins.win/get?url=';
+// RSS2JSON API ile haber çek (CORS sorunu yok)
 const RSS_KAYNAKLAR = [
   {url:'https://www.ntv.com.tr/rss', ad:'NTV'},
   {url:'https://www.ntv.com.tr/spor/rss', ad:'NTV Spor'},
 ];
 
-function rssXmlParse(xml, kaynak){
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(xml, 'text/xml');
-  const items = doc.querySelectorAll('item');
-  const haberler = [];
-  items.forEach(item=>{
-    const baslik = item.querySelector('title')?.textContent?.trim() || '';
-    const ozet = (item.querySelector('description')?.textContent?.trim() || '').replace(/<[^>]+>/g,'').substring(0,150);
-    if(baslik) haberler.push({b:baslik, o:ozet, k:kaynak});
-  });
-  return haberler;
+const RSS_PROXYLER = [
+  url => `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`,
+  url => `https://corsproxy.io/?${encodeURIComponent(url)}`,
+  url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
+];
+
+async function rssXmlCek(rssUrl, kaynak){
+  for(const proxyFn of RSS_PROXYLER){
+    try{
+      const resp = await fetch(proxyFn(rssUrl), {signal: AbortSignal.timeout(8000)});
+      if(!resp.ok) continue;
+      const text = resp.headers.get('content-type')?.includes('json')
+        ? (await resp.json()).contents
+        : await resp.text();
+      if(!text || text.length < 100) continue;
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(text, 'text/xml');
+      const items = doc.querySelectorAll('item');
+      const haberler = [];
+      items.forEach(item=>{
+        const baslik = item.querySelector('title')?.textContent?.trim() || '';
+        const ozet = (item.querySelector('description')?.textContent?.trim() || '')
+          .replace(/<[^>]+>/g,'').trim().substring(0,180);
+        if(baslik && baslik.length > 5) haberler.push({b:baslik, o:ozet, k:kaynak});
+      });
+      if(haberler.length > 0){
+        console.log('RSS başarılı:', kaynak, haberler.length, 'haber');
+        return haberler;
+      }
+    }catch(e){ /* proxy başarısız, sonrakini dene */ }
+  }
+  return [];
 }
 
 async function rssCek(){
   const yeniHaberler = [];
   for(const kaynak of RSS_KAYNAKLAR){
-    try{
-      const resp = await fetch(RSS_PROXY + encodeURIComponent(kaynak.url));
-      const json = await resp.json();
-      const haberler = rssXmlParse(json.contents, kaynak.ad);
-      yeniHaberler.push(...haberler);
-    }catch(e){
-      console.warn('RSS çekilemedi:', kaynak.ad, e);
-    }
+    const haberler = await rssXmlCek(kaynak.url, kaynak.ad);
+    yeniHaberler.push(...haberler);
   }
   if(yeniHaberler.length > 0){
     rssHaberler = yeniHaberler;
     rssIdx = 0;
-    console.log('RSS güncellendi:', rssHaberler.length, 'haber');
+    console.log('RSS güncellendi toplam:', rssHaberler.length);
+  } else {
+    console.warn('Hiçbir proxy çalışmadı — varsayılan haberler gösterilecek');
   }
 }
 
@@ -2108,7 +1676,7 @@ function bilgeRender(){
 }
 
 function akisRender(){
-  document.getElementById('tvAkis').innerHTML=V.akis.map(a=>`
+  const _akisEl=document.getElementById('tvAkis'); if(!_akisEl) return; _akisEl.innerHTML=V.akis.map(a=>`
     <div class="akis-item" data-s="${a.s}">
       <span class="akis-saat">${a.s}</span>
       <span class="akis-icon">${a.i}</span>
@@ -2136,15 +1704,17 @@ function akisVurgula(now){
 }
 
 function yemekRender(){
+  const el=document.getElementById('tvYemek');
+  if(!el) return; // Yemek alanı kaldırıldı
   const g=[{k:'k',l:'🌅 Kahvaltı'},{k:'o',l:'☀️ Öğle'},{k:'a',l:'🌙 Akşam'}];
-  document.getElementById('tvYemek').innerHTML=g.map(({k,l})=>{
+  el.innerHTML=g.map(({k,l})=>{
     const it=V.yemek[k]||[]; if(!it.length)return'';
     return`<div class="yemek-grup"><div class="yemek-baslik">${l}</div>${it.map(y=>`<div class="yemek-kalem">${y}</div>`).join('')}</div>`;
   }).join('');
 }
 
 function namazRender(){
-  document.getElementById('tvNamaz').innerHTML=V.namazlar.map(n=>`
+  const _namazEl=document.getElementById('tvNamaz'); if(!_namazEl) return; _namazEl.innerHTML=V.namazlar.map(n=>`
     <div class="namaz-satir" data-t="${n.t}">
       <span class="namaz-ad">${n.n}</span>
       <span class="namaz-saat">${n.t}</span>
@@ -2425,9 +1995,34 @@ function urlIleEkle(){
   statsGuncelle();
   toast('URL eklendi ✓');
 }
+/* ═══ BAŞLANGIÇ ═══ */
+V.logo = null;
+
+tvRender();
+olcekle();
+tik();
+setInterval(tik, 1000);
+havaGetir();
+setInterval(havaGetir, 10 * 60 * 1000);
+rssBaslat();
+
+(async()=>{
+  try{
+    const r = await fetch('https://api.aladhan.com/v1/timingsByCity?city=Istanbul&country=Turkey&method=13');
+    const j = await r.json();
+    if(j.code === 200 && j.data?.timings){
+      const t = j.data.timings;
+      V.namazlar = [{n:'İmsak',t:t.Fajr},{n:'Güneş',t:t.Sunrise},{n:'Öğle',t:t.Dhuhr},{n:'İkindi',t:t.Asr},{n:'Akşam',t:t.Maghrib},{n:'Yatsı',t:t.Isha}];
+      namazRender();
+    }
+  }catch{}
+})();
+
+
 
 
 </script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
 <script>
 // Firebase hazır olunca başlat
