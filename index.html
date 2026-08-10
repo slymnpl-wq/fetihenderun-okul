@@ -1781,9 +1781,14 @@ function tickerRender(){
 }
 
 function gorevRender(){
-  document.getElementById('tvImam').textContent=V.imam||'—';
-  document.getElementById('tvMuezzin').textContent=V.muezzin||'—';
-  for(let i=1;i<=3;i++) document.getElementById('tvY'+i).textContent=V.yemekci[i-1]||'—';
+  const elImam=document.getElementById('tvImam');
+  const elMuezzin=document.getElementById('tvMuezzin');
+  if(elImam) elImam.textContent=V.imam||'—';
+  if(elMuezzin) elMuezzin.textContent=V.muezzin||'—';
+  for(let i=1;i<=3;i++){
+    const el=document.getElementById('tvY'+i);
+    if(el) el.textContent=(V.yemekci&&V.yemekci[i-1])||'—';
+  }
 }
 
 /* ═══ MEDYA / SLAYT ═══ */
