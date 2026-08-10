@@ -881,19 +881,20 @@ function firebaseBaslat(){
     fbRef.on('value', (snapshot) => {
       const gelenVeri = snapshot.val();
       if(!gelenVeri) return;
-      const gelenStr = JSON.stringify(gelenVeri);
-      if(gelenStr === sonYazilanVeri) return; // kendi yazdığımız, yoksay
-      const mevcutLogo = V.logo; // logo dosyada gömülü, koru
-      // URL medyaları Firebase'den al, dosya medyaları localStorage'dan
-      const urlMedyalar = gelenVeri.medyaUrl || [];
-      let dosyaMedyalar = [];
-      try{ const dm = localStorage.getItem('etut-medya-dosya'); if(dm) dosyaMedyalar = JSON.parse(dm); }catch(e){}
-      V = Object.assign({}, V, gelenVeri);
-      V.medyalar = [...urlMedyalar, ...dosyaMedyalar];
+      const mevcutLogo = V.logo;
+      // Medyaları koru — Firebase medyaları silmesin
+      const mevcutMedyalar = V.medyalar || [];
+      // Sadece medya dışı alanları güncelle
+      const {medyaUrl, medyalar, logo, ...digerAlanlar} = gelenVeri;
+      V = Object.assign({}, V, digerAlanlar);
+      // Logo koru
       if(!V.logo) V.logo = mevcutLogo;
+      // Medyaları koru — localStorage'dakini kullan
+      let dosyaMedyalar = mevcutMedyalar.filter(m => m.tip !== 'url');
+      const urlMedyalar = medyaUrl || [];
+      V.medyalar = [...urlMedyalar, ...dosyaMedyalar];
       if(ekran === 'tv') tvRender();
       else { tablolariRender(); statsGuncelle(); formlariDoldur(); }
-      console.log("Firebase'den veri alindi, ekran guncellendi");
     });
 
   }catch(err){
@@ -1817,7 +1818,14 @@ function havaKaydet(){
   lsKaydet(); toast('Hava durumu kaydedildi!');
 }
 function hepsiniKaydet(){
-  if(ekran==='admin'){ayarKaydet();havaKaydet();}
+  if(ekran==='admin'){
+    // Medyaları geçici olarak sakla
+    const mevcutMedyalar = V.medyalar;
+    ayarKaydet();
+    havaKaydet();
+    // Medyaları geri koy (ayarKaydet sırasında kaybolmasın)
+    V.medyalar = mevcutMedyalar;
+  }
   tvRender(); lsKaydet(); toast('Kaydedildi! ✓');
 }
 
