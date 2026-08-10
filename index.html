@@ -315,6 +315,222 @@ textarea{resize:vertical;min-height:55px}
 
 /* TV/Admin toggle, scale göstergesi */
 #toggleBtn{position:fixed;bottom:10px;right:10px;z-index:9999;opacity:.7;backdrop-filter:blur(6px);background:rgba(0,0,0,.4)}
+
+/* AKIŞ */
+.akis-list{display:flex;flex-direction:column;gap:4px;flex:1;overflow-y:auto;scroll-behavior:smooth;scrollbar-width:none}
+.akis-item{display:grid;grid-template-columns:54px 20px 1fr auto;align-items:center;gap:7px;padding:5px 9px;border-radius:8px;border:1.5px solid transparent;transition:all .25s;flex-shrink:0}
+.akis-item.aktif{background:var(--goldbg);border-color:var(--border2)}
+.akis-item.gecti{opacity:.28}
+.akis-saat{font-family:'JetBrains Mono';font-size:12px;color:var(--text3);font-weight:700}
+.akis-item.aktif .akis-saat{color:var(--gold)}
+.akis-icon{font-size:16px;text-align:center}
+.akis-ad{font-size:14px;font-weight:800;color:var(--text)}
+.akis-item.aktif .akis-ad{color:var(--brown)}
+.simdi-rozet{display:none;background:var(--brown);color:#fff;font-size:9px;font-weight:900;padding:2px 7px;border-radius:7px;white-space:nowrap}
+.akis-item.aktif .simdi-rozet{display:block}
+
+/* HADİS */
+.hadis-kart{flex:0 0 auto;background:var(--card);border:2px solid var(--border);border-radius:14px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:var(--sh2);padding:18px 90px;min-height:170px}
+.hadis-kart::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 50% 50%,rgba(236,221,168,.5) 0%,transparent 70%)}
+.hadis-sol,.hadis-sag{position:absolute;font-family:'Amiri';font-size:90px;opacity:.07;color:var(--brown);line-height:1}
+.hadis-sol{left:14px;top:50%;transform:translateY(-50%)}
+.hadis-sag{right:14px;top:50%;transform:translateY(-50%)}
+.hadis-ic{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hadis-etiket{font-size:10px;font-weight:900;letter-spacing:4px;text-transform:uppercase;color:var(--gold2);display:flex;align-items:center;gap:9px}
+.hadis-etiket::before,.hadis-etiket::after{content:'✦';font-size:8px;opacity:.6}
+.hadis-arapca{font-family:'Amiri',serif;font-size:26px;color:var(--brown);line-height:1.6;text-align:center;direction:rtl;opacity:.85;margin-bottom:6px;font-weight:700}
+.hadis-metin{font-family:'Dancing Script',cursive;font-size:28px;font-weight:700;color:var(--brown);line-height:1.45}
+.hadis-kaynak{font-family:'Amiri',serif;font-size:14px;font-weight:700;color:var(--gold2);font-style:italic;border-top:1.5px solid var(--border);padding-top:6px;width:100%;text-align:center}
+
+/* MEDYA */
+.medya-kart{flex:1;min-height:0;background:var(--card);border:2px solid var(--border);border-radius:14px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:var(--sh2)}
+.medya-bos{display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.3;text-align:center}
+.medya-bos .pb{font-size:54px}
+.medya-bos p{font-size:15px;font-weight:800;color:var(--text3)}
+.medya-bos small{font-size:12px;color:var(--text3)}
+.medya-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none;transition:opacity .7s ease}
+.medya-img.goster{display:block}
+.medya-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none;background:#000}
+.medya-video.goster{display:block}
+.medya-alt{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,rgba(237,227,204,.95),transparent);padding:8px 16px 11px;font-size:14px;font-weight:800;color:var(--text);display:none}
+.medya-sayac{position:absolute;top:11px;right:13px;background:rgba(61,35,6,.55);color:#fff;font-size:11px;font-weight:800;padding:3px 11px;border-radius:14px;display:none;letter-spacing:.5px}
+.medya-bar{position:absolute;bottom:0;left:0;height:4px;background:var(--gold2);display:none;transition:width linear}
+
+/* GERİ SAYIM */
+.cd-kart{background:var(--greenbg);border:2px solid rgba(26,92,56,.3);border-radius:10px;padding:5px 8px;text-align:center;box-shadow:var(--sh);flex-shrink:0}
+.cd-sinav{font-family:'Playfair Display';font-size:12px;color:var(--green);font-weight:700;margin-bottom:1px}
+.cd-tarih{font-size:9px;color:var(--text3);font-weight:700;letter-spacing:.5px;margin-bottom:4px}
+.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:5px}
+.cd-kutu{background:#fff;border:1.5px solid rgba(26,92,56,.2);border-radius:6px;padding:3px 2px}
+.cd-sayi{font-family:'JetBrains Mono';font-size:18px;font-weight:700;color:var(--green);line-height:1}
+.cd-etiket{font-size:8px;color:var(--text3);font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.cd-tabs{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;margin-bottom:4px}
+.cd-tab{font-size:8px;font-weight:800;padding:2px 7px;border-radius:14px;cursor:pointer;border:1.5px solid var(--border);color:var(--text3);background:transparent;font-family:'Nunito';transition:all .2s}
+.cd-tab.aktif{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* NAMAZ */
+.namaz-list{display:flex;flex-direction:column;gap:4px}
+.namaz-satir{display:flex;justify-content:space-between;align-items:center;padding:5px 11px;border-radius:8px;background:var(--card2);border:1.5px solid transparent;transition:all .25s}
+.namaz-satir.aktif{background:var(--goldbg);border-color:var(--border2)}
+.namaz-ad{font-size:13px;font-weight:800;color:var(--text)}
+.namaz-saat{font-family:'JetBrains Mono';font-size:12px;color:var(--text3);font-weight:700}
+.namaz-satir.aktif .namaz-ad,.namaz-satir.aktif .namaz-saat{color:var(--brown)}
+
+/* MOTİVASYON */
+.mot-kart{flex:0 0 auto;background:var(--card);border:2px solid var(--border);border-radius:8px;padding:5px 10px;display:flex;flex-direction:column;gap:3px;position:relative;box-shadow:var(--sh)}
+.mot-kart::before{content:'"';position:absolute;top:-22px;left:8px;font-family:'Dancing Script';font-size:110px;color:rgba(122,79,15,.06);line-height:1}
+.mot-metin{font-family:'Playfair Display';font-size:12px;font-style:italic;color:var(--text);line-height:1.4;font-weight:700}
+.mot-yazar{font-size:9px;color:var(--gold2);font-weight:800;margin-top:3px;padding-top:3px;border-top:1px solid var(--border)}
+
+/* GÖREV */
+.gorev-kart{flex-shrink:0;background:var(--card);border:2px solid var(--border);border-radius:14px;padding:10px 14px;box-shadow:var(--sh)}
+.gorev-satir{display:flex;align-items:center;gap:8px;padding:4px 9px;border-radius:7px;background:var(--card2);border:1px solid var(--border);margin-bottom:4px}
+.gorev-satir:last-child{margin-bottom:0}
+.gorev-etiket{font-size:10px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--gold2);flex-shrink:0;min-width:58px}
+.gorev-numara{width:19px;height:19px;background:var(--gold);color:#fff;border-radius:50%;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.gorev-ad{font-size:13px;font-weight:800;color:var(--text);flex:1}
+
+/* YEMEK */
+.yemek-liste{display:flex;flex-direction:column;gap:5px}
+.yemek-grup{display:flex;flex-direction:column;gap:2px;margin-bottom:4px}
+.yemek-grup:last-child{margin-bottom:0}
+.yemek-baslik{font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold2);display:flex;align-items:center;gap:5px;margin-bottom:3px}
+.yemek-kalem{font-size:12px;padding:3px 9px;border-radius:6px;background:var(--card2);color:var(--text2);font-weight:700;border:1px solid var(--border);display:flex;align-items:center;gap:6px}
+.yemek-kalem::before{content:'·';color:var(--green);font-size:16px;font-weight:900;line-height:1}
+
+/* TICKER 46px */
+#tv-ticker{flex:0 0 46px;background:linear-gradient(90deg,var(--brown) 0%,var(--brown2) 50%,var(--brown) 100%);display:flex;align-items:center;overflow:hidden;border-top:3px solid var(--gold);position:relative;z-index:2}
+.ticker-etiket{flex-shrink:0;padding:0 20px;font-size:12px;font-weight:900;letter-spacing:3px;color:var(--goldbg);text-transform:uppercase;border-right:1.5px solid rgba(255,255,255,.25);height:100%;display:flex;align-items:center;white-space:nowrap;background:rgba(0,0,0,.15)}
+.ticker-ic{flex:1;overflow:hidden}
+.ticker-bant{display:flex;gap:70px;white-space:nowrap;animation:tik 45s linear infinite}
+@keyframes tik{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-oge{font-size:15px;color:rgba(255,248,225,.95);font-weight:700;display:inline-flex;align-items:center;gap:10px}
+.ticker-sep{color:var(--gold2);font-size:9px;opacity:.8}
+.ticker-saat{flex-shrink:0;padding:0 20px;font-family:'JetBrains Mono';font-size:15px;color:var(--goldbg);font-weight:700;border-left:1.5px solid rgba(255,255,255,.25);height:100%;display:flex;align-items:center}
+
+/* Okuma imleci — hafif altın parlaklık */
+
+
+
+/* Osmanlıca dikey kayan animasyon */
+.osm-kayan-wrap{overflow:hidden;position:relative;flex:1;min-height:0}
+.osm-kayan-ic{display:block;padding-bottom:16px}
+@keyframes osmAsagi{
+  0%{transform:translateY(0)}
+  85%{transform:translateY(var(--osm-offset,0px))}
+  86%{transform:translateY(var(--osm-offset,0px))}
+  100%{transform:translateY(0)}
+}
+
+/* ════════════════════════════════════════
+   ADMİN
+════════════════════════════════════════ */
+#admin{display:none;flex-direction:column;height:100vh;background:var(--abg);overflow-y:auto}
+#admin.on{display:flex}
+
+.a-topbar{background:var(--ac);border-bottom:1px solid var(--ab);padding:11px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.a-logo-ic{width:33px;height:33px;background:linear-gradient(135deg,var(--ag),var(--ag2));border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.a-baslik{font-family:'Playfair Display';font-size:16px;color:var(--ag);font-weight:700}
+.a-alt{font-size:9px;color:var(--at3);letter-spacing:1px}
+.a-sagust{display:flex;gap:7px;align-items:center}
+
+.btn{padding:8px 15px;border-radius:7px;border:none;cursor:pointer;font-family:'Nunito';font-size:11px;font-weight:800;transition:all .2s;display:inline-flex;align-items:center;gap:5px}
+.btn-g{background:var(--ag);color:#000}.btn-g:hover{background:var(--ag2);transform:translateY(-1px)}
+.btn-o{background:transparent;border:1px solid var(--ab2);color:var(--at2)}.btn-o:hover{border-color:var(--ag);color:var(--ag)}
+.btn-gr{background:var(--agreen);color:#000}.btn-gr:hover{filter:brightness(1.1)}
+.btn-r{background:var(--ared);color:#fff}
+.btn-sm{padding:4px 10px;font-size:10px}
+.btn-icon{padding:5px 7px;border-radius:6px}
+
+.a-body{display:flex;flex:1}
+.a-side{width:200px;flex-shrink:0;background:var(--ac);border-right:1px solid var(--ab);padding:14px 0}
+.a-side-sec{font-size:8px;letter-spacing:2px;color:var(--at3);text-transform:uppercase;padding:5px 15px;font-weight:900}
+.a-side-li{display:flex;align-items:center;gap:8px;padding:9px 15px;font-size:12px;color:var(--at2);cursor:pointer;transition:all .2s;border-left:3px solid transparent}
+.a-side-li:hover{color:var(--at);background:rgba(255,255,255,.03)}
+.a-side-li.on{color:var(--ag);background:rgba(212,168,67,.08);border-left-color:var(--ag)}
+.a-side-ic{font-size:14px;width:17px;text-align:center}
+
+.a-main{flex:1;padding:22px;overflow-y:auto}
+.a-sayfa{display:none}.a-sayfa.on{display:block}
+.a-baslikb{font-family:'Playfair Display';font-size:20px;color:var(--ag);font-weight:700;margin-bottom:2px}
+.a-alt2{font-size:11px;color:var(--at3);margin-bottom:18px}
+
+.stat-satir{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
+.stat-k{background:var(--ac);border:1px solid var(--ab);border-radius:10px;padding:13px;display:flex;flex-direction:column;gap:2px}
+.stat-ikon{font-size:19px;margin-bottom:2px}.stat-sayi{font-size:22px;font-weight:900;color:#fff}.stat-et{font-size:9px;color:var(--at3);letter-spacing:1px}
+
+.hizli-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.h-btn{background:var(--ac2);border:1px solid var(--ab);border-radius:9px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;transition:all .2s;font-family:'Nunito'}
+.h-btn:hover{border-color:var(--ag);transform:translateY(-2px)}
+.h-ic{font-size:19px}.h-et{font-size:10px;color:var(--at2);font-weight:800;text-align:center}
+
+.bolum{background:var(--ac);border:1px solid var(--ab);border-radius:11px;padding:18px;margin-bottom:14px}
+.bolum h3{font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--at2);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--ab);display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+.f-satir{display:flex;gap:9px;margin-bottom:10px;align-items:flex-end}
+.f-grup{display:flex;flex-direction:column;gap:4px;flex:1}
+.f-et{font-size:10px;color:var(--at3);font-weight:800;letter-spacing:.5px;display:block;margin-bottom:2px}
+input[type=text],input[type=date],input[type=time],select,textarea{background:var(--ac2);border:1px solid var(--ab2);color:var(--at);border-radius:7px;padding:8px 10px;font-family:'Nunito';font-size:12px;width:100%;transition:border-color .2s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ag)}
+textarea{resize:vertical;min-height:55px}
+
+.tablo{width:100%;border-collapse:collapse}
+.tablo th{text-align:left;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--at3);padding:8px 10px;border-bottom:1px solid var(--ab2);font-weight:900}
+.tablo td{padding:8px 10px;font-size:11px;color:var(--at2);border-bottom:1px solid rgba(30,45,69,.4)}
+.tablo tr:hover td{background:rgba(255,255,255,.02)}
+
+.rozet{display:inline-block;padding:2px 8px;border-radius:12px;font-size:8px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.r-yesil{background:rgba(16,185,129,.15);color:var(--agreen);border:1px solid rgba(16,185,129,.3)}
+.r-altin{background:rgba(212,168,67,.15);color:var(--ag);border:1px solid rgba(212,168,67,.3)}
+.r-kirmizi{background:rgba(239,68,68,.15);color:var(--ared);border:1px solid rgba(239,68,68,.3)}
+
+.logo-kutu{display:flex;align-items:center;gap:14px;padding:14px;background:var(--ac2);border:2px dashed var(--ab2);border-radius:10px}
+.logo-on{width:70px;height:70px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;border:2px solid var(--ab2)}
+.logo-on img{width:100%;height:100%;object-fit:contain}
+.logo-on span{font-size:30px}
+.dosya-kutu{position:relative;overflow:hidden;display:inline-block}
+.dosya-kutu input[type=file]{position:absolute;left:0;top:0;opacity:0;width:100%;height:100%;cursor:pointer}
+
+.m-drop{border:2px dashed var(--ab2);border-radius:10px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--ac2);cursor:pointer;transition:border-color .2s;text-align:center}
+.m-drop:hover{border-color:var(--ag)}
+.m-drop-ic{font-size:34px;opacity:.45}
+.m-drop p{font-size:12px;color:var(--at3);font-weight:700}
+.m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.m-k{position:relative;aspect-ratio:16/9;border-radius:7px;overflow:hidden;background:var(--ac2);border:2px solid var(--ab)}
+.m-k img{width:100%;height:100%;object-fit:cover}
+.m-sil{position:absolute;top:4px;right:4px;background:var(--ared);color:#fff;border:none;border-radius:4px;padding:2px 6px;font-size:9px;cursor:pointer;font-family:'Nunito';font-weight:800}
+.m-gos{position:absolute;bottom:4px;left:4px;right:4px;background:rgba(212,168,67,.9);color:#000;border:none;border-radius:4px;padding:3px;font-size:9px;cursor:pointer;font-family:'Nunito';font-weight:900;text-align:center}
+
+.aralik-satir{display:flex;align-items:center;gap:10px;padding:10px;background:var(--ac2);border-radius:8px;border:1px solid var(--ab2);margin-bottom:12px}
+.aralik-satir label{font-size:11px;color:var(--at2);font-weight:700}
+.aralik-satir select{width:auto;flex:none}
+
+.si-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.si-satir{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--ab)}
+.si-k{font-size:10px;color:var(--at3)}.si-v{font-size:10px;color:var(--at);font-weight:800;font-family:'JetBrains Mono'}
+
+.toast{position:fixed;bottom:16px;right:16px;z-index:9999;background:var(--agreen);color:#000;font-weight:900;font-size:11px;padding:10px 16px;border-radius:8px;display:flex;align-items:center;gap:6px;transform:translateY(60px);opacity:0;transition:all .35s;pointer-events:none;box-shadow:0 5px 20px rgba(16,185,129,.3)}
+.toast.goster{transform:translateY(0);opacity:1}
+
+/* Akış inline düzenleme */
+.akis-satir-admin{
+  display:grid;grid-template-columns:105px 50px 1fr auto;gap:8px;align-items:center;
+  padding:8px 12px;border-radius:8px;background:var(--ac2);border:1.5px solid var(--ab);
+  transition:border-color .2s;
+}
+.akis-satir-admin:hover{border-color:var(--ag)}
+.akis-inp{
+  background:transparent;border:none;border-bottom:1.5px solid var(--ab2);
+  color:var(--at);font-family:'Nunito';font-size:12px;font-weight:700;
+  padding:3px 4px;border-radius:0;outline:none;width:100%;
+}
+.akis-inp:focus{border-bottom-color:var(--ag);background:rgba(212,168,67,.06)}
+.akis-inp-saat{font-family:'JetBrains Mono';font-size:12px;width:90px}
+.akis-inp-ikon{width:36px;text-align:center;font-size:16px}
+.akis-btn-grup{display:flex;gap:4px;flex-shrink:0}
+
+/* TV/Admin toggle, scale göstergesi */
+#toggleBtn{position:fixed;bottom:10px;right:10px;z-index:9999;opacity:.7;backdrop-filter:blur(6px);background:rgba(0,0,0,.4)}
 </style>
 </head>
 <body>
@@ -747,7 +963,443 @@ textarea{resize:vertical;min-height:55px}
 <button class="btn btn-o btn-sm" id="toggleBtn" onclick="goruntuDegistir()">⚙️ Yönetim</button>
 <div class="toast" id="toast">✅</div>
 
+
+
+<!-- Firebase SDK — body sonunda yükleniyor, böylece firebase nesnesi hazır -->
+/style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     TV EKRANI — 1920×1080 sabit tuval, scale ile sığdırılır
+══════════════════════════════ -->
+<div id="tv-outer" class="on">
+  <div id="tv-canvas">
+
+    <!-- HEADER -->
+    <div id="tv-head">
+      <div class="brand">
+        <div class="brand-logo">
+          <span id="tvLogoEmoji">🏫</span>
+          <img id="tvLogoImg" style="display:none" alt="Logo">
+        </div>
+        <div>
+          <div class="brand-name" id="tvAd">FETİH ENDERUN LİSE</div>
+          <div class="brand-sub" id="tvAlt">OKUL KATI • DİJİTAL PANO</div>
+        </div>
+      </div>
+
+      <div class="tv-slogan" id="tvSlogan">Hayali Büyük Olanların Yeri</div>
+
+      <div class="head-right">
+        <div class="weather-box">
+          <div class="wi" id="tvWI">🌤️</div>
+          <div class="wt" id="tvWT">--°</div>
+          <div class="wd" id="tvWD">Yükleniyor</div>
+          <div class="wc">Eyüp Sultan</div>
+        </div>
+        <div class="clock-box">
+          <div class="clock-time" id="tvSaat">00:00</div>
+          <div class="clock-date" id="tvTarih">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GÖVDE -->
+    <div id="tv-body">
+
+      <div class="col-left">
+        <div class="kart flex1">
+          <div class="kart-baslik">📋 GÜNLÜK AKIŞ</div>
+          <div class="akis-list" id="tvAkis"></div>
+        </div>
+        <div class="kart" style="flex-shrink:0">
+          <div class="kart-baslik">🍽️ YEMEK</div>
+          <div class="yemek-liste" id="tvYemek"></div>
+        </div>
+      </div>
+
+      <div class="col-mid">
+        <div class="hadis-kart" id="okuma-hadis">
+          <div class="hadis-sol">❝</div>
+          <div class="hadis-sag">❞</div>
+          <div class="hadis-ic">
+            <div class="hadis-etiket">HAFTANIN HADİS-İ ŞERİFİ</div>
+            <div class="hadis-arapca" id="tvHadisA">…</div>
+            <div class="hadis-metin" id="tvHadis">…</div>
+            <div class="hadis-kaynak" id="tvHadisK">—</div>
+          </div>
+        </div>
+        <div class="medya-kart">
+          <div class="medya-bos" id="mBos">
+            <div class="pb">🖼️</div>
+            <p>Sınav Sonucu / Görsel</p>
+            <small>Yönetim → Medya</small>
+          </div>
+          <img class="medya-img" id="mImg0" alt="">
+          <img class="medya-img" id="mImg1" alt="">
+          <video class="medya-video" id="mVideo" autoplay muted playsinline loop style="display:none"></video>
+          <div class="medya-alt" id="mAlt"></div>
+          <div class="medya-sayac" id="mSayac"></div>
+          <div class="medya-bar" id="mBar"></div>
+        </div>
+      </div>
+
+      <div class="col-right">
+        <div class="cd-kart">
+          <div class="kart-baslik" style="border-color:rgba(26,92,56,.2);color:var(--green);justify-content:center;margin-bottom:6px">🎓 SINAV GERİ SAYIM</div>
+          <div class="cd-tabs" id="tvCdTabs"></div>
+          <div class="cd-sinav" id="tvCdAd">—</div>
+          <div class="cd-tarih" id="tvCdTarih">—</div>
+          <div class="cd-grid">
+            <div class="cd-kutu"><div class="cd-sayi" id="cdG">--</div><div class="cd-etiket">Gün</div></div>
+            <div class="cd-kutu"><div class="cd-sayi" id="cdS">--</div><div class="cd-etiket">Saat</div></div>
+            <div class="cd-kutu"><div class="cd-sayi" id="cdD">--</div><div class="cd-etiket">Dak</div></div>
+            <div class="cd-kutu"><div class="cd-sayi" id="cdSn">--</div><div class="cd-etiket">Sn</div></div>
+          </div>
+        </div>
+
+        <div class="kart" id="okuma-osm" style="display:flex;flex-direction:column;flex:3 1 0;min-height:0">
+          <div class="kart-baslik" style="flex-shrink:0">📜 HAFTANIN HADİSİ — OSMANLICA</div>
+          <div class="osm-kayan-wrap">
+            <div class="osm-kayan-ic" id="tvOsmHadisWrap">
+              <div id="tvOsmHadisA" style="font-family:'Amiri',serif;font-size:21px;font-weight:700;color:var(--brown);direction:rtl;line-height:1.9;text-align:right">—</div>
+            </div>
+          </div>
+          <div id="tvOsmHadisM" style="display:none"></div>
+        </div>
+        <div class="mot-kart" id="okuma-bilge" style="flex:0 0 auto !important;padding:6px 12px !important;">
+          <div class="kart-baslik" style="margin-bottom:4px;font-size:9px">💡 BİLGE SÖZÜ</div>
+          <div class="mot-metin" id="tvMot">…</div>
+          <div class="mot-yazar" id="tvMotY">—</div>
+        </div>
+
+        <div class="kart" id="okuma-ing">
+          <div class="kart-baslik">🌍 GÜNÜN İNGİLİZCE KELİMELERİ</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 0">
+            <div style="text-align:center;background:var(--card2);border:1.5px solid var(--border);border-radius:9px;padding:8px 6px">
+              <div id="tvEngKelime" style="font-family:'Playfair Display';font-size:16px;font-weight:900;color:var(--brown);letter-spacing:.5px">—</div>
+              <div id="tvEngTur" style="font-size:11px;color:var(--text3);font-weight:800;margin-top:3px">—</div>
+              <div id="tvEngOrnek" style="font-size:11px;color:var(--text3);font-style:italic;margin-top:4px;line-height:1.5"></div>
+              <div id="tvEngOrnekTur" style="font-size:11px;color:var(--gold2);font-weight:700;margin-top:3px;line-height:1.5"></div>
+            </div>
+            <div style="text-align:center;background:var(--card2);border:1.5px solid var(--border);border-radius:9px;padding:8px 6px">
+              <div id="tvEngKelime2" style="font-family:'Playfair Display';font-size:16px;font-weight:900;color:var(--brown);letter-spacing:.5px">—</div>
+              <div id="tvEngTur2" style="font-size:11px;color:var(--text3);font-weight:800;margin-top:3px">—</div>
+              <div id="tvEngOrnek2" style="font-size:11px;color:var(--text3);font-style:italic;margin-top:4px;line-height:1.5"></div>
+              <div id="tvEngOrnekTur2" style="font-size:11px;color:var(--gold2);font-weight:700;margin-top:3px;line-height:1.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gorev-kart">
+          <div class="kart-baslik">🕌 GÜNÜN İMAM & MÜEZZİNİ</div>
+          <div class="gorev-satir"><span class="gorev-etiket">İmam</span><span class="gorev-ad" id="tvImam">—</span></div>
+          <div class="gorev-satir"><span class="gorev-etiket">Müezzin</span><span class="gorev-ad" id="tvMuezzin">—</span></div>
+        </div>
+
+        <div class="gorev-kart">
+          <div class="kart-baslik">🍳 GÜNÜN YEMEKÇİLERİ</div>
+          <div class="gorev-satir"><span class="gorev-numara">1</span><span class="gorev-ad" id="tvY1">—</span></div>
+          <div class="gorev-satir"><span class="gorev-numara">2</span><span class="gorev-ad" id="tvY2">—</span></div>
+          <div class="gorev-satir"><span class="gorev-numara">3</span><span class="gorev-ad" id="tvY3">—</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TICKER -->
+    <div id="tv-ticker">
+      <div class="ticker-etiket">📡 DUYURULAR</div>
+      <div class="ticker-ic"><div class="ticker-bant" id="tvTicker"></div></div>
+      <div class="ticker-saat" id="tvFSaat">00:00:00</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     ADMİN PANELİ
+══════════════════════════════ -->
+<div id="admin">
+  <div class="a-topbar">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="a-logo-ic">🏫</div>
+      <div><div class="a-baslik">Yönetim Paneli</div><div class="a-alt">Fetih Enderun — Okul Katı v5.0</div></div>
+    </div>
+    <div class="a-sagust">
+      <button class="btn btn-o" onclick="tvGoster()">📺 TV Ekranı</button>
+      <button class="btn btn-gr" onclick="hepsiniKaydet()">💾 Kaydet</button>
+      <button class="btn btn-g" onclick="uygulaveGoster()">🚀 Uygula & Yayınla</button>
+    </div>
+  </div>
+
+  <div class="a-body">
+    <nav class="a-side">
+      <div class="a-side-sec">Genel</div>
+      <div class="a-side-li on" onclick="sayfaGoster('anasayfa',this)"><span class="a-side-ic">🏠</span>Ana Sayfa</div>
+      <div class="a-side-sec">İçerik</div>
+      <div class="a-side-li" onclick="sayfaGoster('medya',this)"><span class="a-side-ic">🖼️</span>Medya / Sonuçlar</div>
+      <div class="a-side-li" onclick="sayfaGoster('akis',this)"><span class="a-side-ic">📋</span>Günlük Akış</div>
+      <div class="a-side-li" onclick="sayfaGoster('duyuru',this)"><span class="a-side-ic">📢</span>Duyurular</div>
+      <div class="a-side-li" onclick="sayfaGoster('yemek',this)"><span class="a-side-ic">🍽️</span>Yemek Listesi</div>
+      <div class="a-side-li" onclick="sayfaGoster('sinav',this)"><span class="a-side-ic">🎓</span>Sınav Takvimi</div>
+      <div class="a-side-li" onclick="sayfaGoster('gorev',this)"><span class="a-side-ic">👤</span>Günün Görevlileri</div>
+      
+      <div class="a-side-li" onclick="sayfaGoster('ayar',this)"><span class="a-side-ic">⚙️</span>Ayarlar</div>
+    </nav>
+
+    <main class="a-main">
+
+      <div class="a-sayfa on" id="s-anasayfa">
+        <div class="a-baslikb">Ana Sayfa</div>
+        <div class="a-alt2">Sistemin genel durumu.</div>
+        <div class="stat-satir">
+          <div class="stat-k"><div class="stat-ikon">🖼️</div><div class="stat-sayi" id="stMedya">0</div><div class="stat-et">Medya</div></div>
+          <div class="stat-k"><div class="stat-ikon">📢</div><div class="stat-sayi" id="stDuyuru">0</div><div class="stat-et">Duyuru</div></div>
+          <div class="stat-k"><div class="stat-ikon">📋</div><div class="stat-sayi" id="stAkis">0</div><div class="stat-et">Akış</div></div>
+          <div class="stat-k"><div class="stat-ikon">🍽️</div><div class="stat-sayi" id="stYemek">0</div><div class="stat-et">Yemek</div></div>
+          <div class="stat-k"><div class="stat-ikon">✅</div><div class="stat-sayi" style="color:var(--agreen);font-size:16px">Aktif</div><div class="stat-et">Sistem</div></div>
+        </div>
+        <div class="bolum">
+          <h3>Hızlı İşlemler</h3>
+          <div class="hizli-grid">
+            <div class="h-btn" onclick="sayfaGoster('medya',null)"><div class="h-ic">🖼️</div><div class="h-et">Görsel Yükle</div></div>
+            <div class="h-btn" onclick="sayfaGoster('gorev',null)"><div class="h-ic">👤</div><div class="h-et">Görevliler</div></div>
+            <div class="h-btn" onclick="sayfaGoster('yemek',null)"><div class="h-ic">🍽️</div><div class="h-et">Yemek</div></div>
+            <div class="h-btn" onclick="sayfaGoster('duyuru',null)"><div class="h-ic">📢</div><div class="h-et">Duyuru</div></div>
+          </div>
+        </div>
+        <div class="bolum">
+          <h3>Sistem</h3>
+          <div class="si-grid">
+            <div>
+              <div class="si-satir"><span class="si-k">Durum</span><span class="si-v" style="color:var(--agreen)">● Aktif</span></div>
+              <div class="si-satir"><span class="si-k">Hava</span><span class="si-v">Open-Meteo</span></div>
+              <div class="si-satir"><span class="si-k">Konum</span><span class="si-v">Eyüp Sultan</span></div>
+            </div>
+            <div>
+              <div class="si-satir"><span class="si-k">Güncelleme</span><span class="si-v" id="siGuncelleme">—</span></div>
+              <div class="si-satir"><span class="si-k">Namaz</span><span class="si-v">Diyanet API</span></div>
+              <div class="si-satir"><span class="si-k">Ekran Modu</span><span class="si-v">16:9 Sabit (Scale)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="a-sayfa" id="s-medya">
+        <div class="a-baslikb">Medya / Sınav Sonuçları</div>
+        <div class="a-alt2">Görsel yükleyin — birden fazla yüklendiğinde TV'de otomatik sırayla değişir.</div>
+        <div class="bolum">
+          <h3>Görsel Yükle / Ekle</h3>
+          <div class="aralik-satir">
+            <label>Değişim süresi:</label>
+            <select id="aralik" onchange="aralikGuncelle()">
+              <option value="5000">5 sn</option>
+              <option value="8000" selected>8 sn</option>
+              <option value="10000">10 sn</option>
+              <option value="15000">15 sn</option>
+              <option value="20000">20 sn</option>
+              <option value="30000">30 sn</option>
+            </select>
+          </div>
+
+          <!-- YÖNTEM 1: Dosya yükle -->
+          <p style="font-size:11px;color:var(--at3);margin-bottom:8px;font-weight:700">📁 Yöntem 1 — Dosya Yükle (sadece bu cihazda görünür)</p>
+          <div class="m-drop" onclick="document.getElementById('dosyaGir').click()">
+            <div class="m-drop-ic">📁</div>
+            <p>Tıklayın — PNG, JPG (max 10MB) veya MP4/WebM video (max 200MB)</p>
+            <input type="file" id="dosyaGir" accept="image/*,video/mp4,video/webm" multiple style="display:none" onchange="medyaYukle(event)">
+          </div>
+
+
+
+          <div class="m-grid" id="medyaGrid"></div>
+        </div>
+        <div class="bolum">
+          <h3>Kontrol</h3>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-g" onclick="slaytBaslat()">▶ Slayt Başlat</button>
+            <button class="btn btn-o" onclick="medyaTemizle()">🖥️ Ekranı Temizle</button>
+            <button class="btn btn-r" onclick="tumMedyalariSil()">🗑️ Tümünü Sil</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="a-sayfa" id="s-akis">
+        <div class="a-baslikb">Günlük Akış Programı</div>
+        <div class="a-alt2">Satıra tıklayarak düzenleyin, sürükleyerek sıra değiştirin.</div>
+
+        <!-- YENİ SATIR EKLE -->
+        <div class="bolum">
+          <h3>Yeni Etkinlik Ekle</h3>
+          <div class="f-satir">
+            <div class="f-grup" style="flex:0 0 100px"><label class="f-et">Saat</label><input type="time" id="fSaat" value="08:30"></div>
+            <div class="f-grup"><label class="f-et">Etkinlik Adı</label><input type="text" id="fAd" placeholder="Sabah Yoklaması"></div>
+            <div class="f-grup" style="flex:0 0 80px"><label class="f-et">İkon</label><input type="text" id="fIkon" value="📋"></div>
+            <div style="display:flex;align-items:flex-end"><button class="btn btn-g" onclick="akisEkle()">+ Ekle</button></div>
+          </div>
+        </div>
+
+        <!-- LİSTE — inline düzenleme -->
+        <div class="bolum">
+          <h3>Program Listesi <span style="font-size:10px;color:var(--at3);font-weight:400">— Kaleme tıklayarak düzenleyin</span></h3>
+          <div id="akisListe" style="display:flex;flex-direction:column;gap:6px"></div>
+        </div>
+      </div>
+
+      <div class="a-sayfa" id="s-duyuru">
+        <div class="a-baslikb">Duyurular</div>
+        <div class="a-alt2">Alt bantta kayan duyurular.</div>
+        <div class="bolum">
+          <h3>Ekle <button class="btn btn-sm btn-g" onclick="duyuruEkle()">+ Ekle</button></h3>
+          <div class="f-satir"><div class="f-grup"><textarea id="duyuruMetin" placeholder="Duyuru metni..." rows="2"></textarea></div></div>
+        </div>
+        <div class="bolum">
+          <h3>Liste</h3>
+          <table class="tablo"><thead><tr><th>#</th><th>Duyuru</th><th></th></tr></thead><tbody id="duyuruT"></tbody></table>
+        </div>
+      </div>
+
+      <div class="a-sayfa" id="s-yemek">
+        <div class="a-baslikb">Yemek Listesi</div>
+        <div class="a-alt2">Öğün öğün güncelleyin.</div>
+        <div class="bolum">
+          <h3>🌅 Kahvaltı <button class="btn btn-sm btn-g" onclick="yemekEkle('k')">+ Ekle</button></h3>
+          <div class="f-satir"><div class="f-grup"><input type="text" id="yk" placeholder="Peynir Çeşitleri"></div></div>
+          <table class="tablo"><tbody id="ykT"></tbody></table>
+        </div>
+        <div class="bolum">
+          <h3>☀️ Öğle <button class="btn btn-sm btn-g" onclick="yemekEkle('o')">+ Ekle</button></h3>
+          <div class="f-satir"><div class="f-grup"><input type="text" id="yo" placeholder="Ezogelin Çorbası"></div></div>
+          <table class="tablo"><tbody id="yoT"></tbody></table>
+        </div>
+        <div class="bolum">
+          <h3>🌙 Akşam <button class="btn btn-sm btn-g" onclick="yemekEkle('a')">+ Ekle</button></h3>
+          <div class="f-satir"><div class="f-grup"><input type="text" id="ya" placeholder="Mercimek Köftesi"></div></div>
+          <table class="tablo"><tbody id="yaT"></tbody></table>
+        </div>
+      </div>
+
+      <div class="a-sayfa" id="s-sinav">
+        <div class="a-baslikb">Sınav Takvimi</div>
+        <div class="a-alt2">Geri sayım için sınav tarihleri.</div>
+        <div class="bolum">
+          <h3>Ekle <button class="btn btn-sm btn-g" onclick="sinavEkle()">+ Ekle</button></h3>
+          <div class="f-satir">
+            <div class="f-grup"><label class="f-et">Sınav Adı</label><input type="text" id="sAd" placeholder="LGS 2025"></div>
+            <div class="f-grup"><label class="f-et">Tarih</label><input type="date" id="sTarih"></div>
+          </div>
+        </div>
+        <div class="bolum">
+          <h3>Liste</h3>
+          <table class="tablo"><thead><tr><th>Sınav</th><th>Tarih</th><th>Kalan</th><th></th></tr></thead><tbody id="sinavT"></tbody></table>
+        </div>
+      </div>
+
+      <div class="a-sayfa" id="s-gorev">
+        <div class="a-baslikb">Günün Görevlileri</div>
+        <div class="a-alt2">TV'nin sağ alt köşesinde görünür.</div>
+        <div class="bolum">
+          <h3>🕌 İmam ve Müezzin</h3>
+          <div class="f-satir">
+            <div class="f-grup"><label class="f-et">İmam</label><input type="text" id="gImam" placeholder="Adı Soyadı"></div>
+            <div class="f-grup"><label class="f-et">Müezzin</label><input type="text" id="gMuezzin" placeholder="Adı Soyadı"></div>
+          </div>
+        </div>
+        <div class="bolum">
+          <h3>🍳 Yemekçiler (4 Kişi)</h3>
+          <div class="f-satir">
+            <div class="f-grup"><label class="f-et">1. Kişi</label><input type="text" id="gY1" placeholder="Adı Soyadı"></div>
+            <div class="f-grup"><label class="f-et">2. Kişi</label><input type="text" id="gY2" placeholder="Adı Soyadı"></div>
+          </div>
+          <div class="f-satir">
+            <div class="f-grup"><label class="f-et">3. Kişi</label><input type="text" id="gY3" placeholder="Adı Soyadı"></div>
+          </div>
+        </div>
+        <button class="btn btn-g" onclick="gorevKaydet()">💾 Kaydet & Ekrana Yansıt</button>
+      </div>
+
+      <div class="a-sayfa" id="s-namaz">
+        <div class="a-baslikb">Namaz Vakitleri</div>
+        <div class="a-alt2">Diyanet esasına göre otomatik çekilir.</div>
+        <div class="bolum">
+          <h3>Otomatik <span class="rozet r-yesil" id="namazSt">Aktif</span></h3>
+          <div class="f-satir">
+            <div class="f-grup"><label class="f-et">Şehir</label><input type="text" id="nSehir" value="Istanbul"></div>
+            <div class="f-grup"><label class="f-et">Ülke</label><input type="text" id="nUlke" value="Turkey"></div>
+            <div style="display:flex;align-items:flex-end"><button class="btn btn-gr" onclick="namazCek()">🔄 Çek</button></div>
+          </div>
+          <p style="font-size:10px;color:var(--at3)" id="namazNot">api.aladhan.com — method=13 (Diyanet). Sayfa açılışında otomatik.</p>
+        </div>
+        <div class="bolum">
+          <h3>Manuel <label style="display:flex;align-items:center;gap:5px;font-size:10px;cursor:pointer"><input type="checkbox" id="namazM" onchange="namazManuel()" style="width:auto"> Aç</label></h3>
+          <div id="namazMF" style="opacity:.3;pointer-events:none">
+            <div class="f-satir">
+              <div class="f-grup"><label class="f-et">İmsak</label><input type="time" id="pI"></div>
+              <div class="f-grup"><label class="f-et">Güneş</label><input type="time" id="pG"></div>
+              <div class="f-grup"><label class="f-et">Öğle</label><input type="time" id="pO"></div>
+            </div>
+            <div class="f-satir">
+              <div class="f-grup"><label class="f-et">İkindi</label><input type="time" id="pIk"></div>
+              <div class="f-grup"><label class="f-et">Akşam</label><input type="time" id="pA"></div>
+              <div class="f-grup"><label class="f-et">Yatsı</label><input type="time" id="pY"></div>
+            </div>
+            <button class="btn btn-g" onclick="namazManuelKaydet()">💾 Kaydet</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="a-sayfa" id="s-ayar">
+        <div class="a-baslikb">Ayarlar</div>
+        <div class="a-alt2">Kurum bilgileri ve logo.</div>
+        <div class="bolum">
+          <h3>Kurum Logosu</h3>
+          <div class="logo-kutu">
+            <div class="logo-on" id="logoOn"><span>🏫</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+              <p style="font-size:10px;color:var(--at3)">Şeffaf PNG logo en iyi görünümü verir. Max 3MB.</p>
+              <div style="display:flex;gap:7px">
+                <div class="dosya-kutu">
+                  <button class="btn btn-g btn-sm">📁 Logo Yükle</button>
+                  <input type="file" accept="image/*" onchange="logoYukle(event)">
+                </div>
+                <button class="btn btn-o btn-sm" onclick="logoKaldir()">🗑️ Kaldır</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bolum">
+          <h3>Kurum Bilgisi</h3>
+          <div class="f-satir">
+            <div class="f-grup"><label class="f-et">Kurum Adı</label><input type="text" id="aAd"></div>
+            <div class="f-grup"><label class="f-et">Alt Başlık</label><input type="text" id="aAlt"></div>
+          </div>
+          <div class="f-satir">
+            <div class="f-grup"><label class="f-et">Slogan</label><input type="text" id="aSlogan"></div>
+            <div class="f-grup" style="flex:0 0 80px"><label class="f-et">Yedek İkon</label><input type="text" id="aIkon"></div>
+          </div>
+          <button class="btn btn-g" onclick="ayarKaydet()">💾 Kaydet</button>
+        </div>
+        <div class="bolum">
+          <h3>Hava Durumu (Manuel)</h3>
+          <div class="f-satir">
+            <div class="f-grup"><label class="f-et">Sıcaklık</label><input type="text" id="hSic" placeholder="22°C"></div>
+            <div class="f-grup"><label class="f-et">Durum</label><input type="text" id="hDur" placeholder="Açık"></div>
+            <div class="f-grup" style="flex:0 0 75px"><label class="f-et">İkon</label><input type="text" id="hIkon" placeholder="☀️"></div>
+          </div>
+          <button class="btn btn-g" onclick="havaKaydet()">💾 Kaydet</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<button class="btn btn-o btn-sm" id="toggleBtn" onclick="goruntuDegistir()">⚙️ Yönetim</button>
+<div class="toast" id="toast">✅</div>
+
 <script>
+
 /* ═══════════════════════════════════════════
    VERİ
 ═══════════════════════════════════════════ */
@@ -928,20 +1580,7 @@ function lsKaydet(){
 }
 
 function lsYukle(){
-  // Medyaları localStorage'dan yükle — bozuk veri varsa temizle
-  try{
-    const medyaRaw = localStorage.getItem('etut-medya-dosya') || localStorage.getItem('etut-medya');
-    if(medyaRaw){
-      const dosyalar = JSON.parse(medyaRaw);
-      V.medyalar = dosyalar.filter(m=>m && m.d && m.d.startsWith('data:'));
-      // Standart key'e taşı
-      localStorage.setItem('etut-medya-dosya', JSON.stringify(V.medyalar));
-      localStorage.removeItem('etut-medya');
-    }
-  }catch(e){
-    localStorage.removeItem('etut-medya-dosya');
-    localStorage.removeItem('etut-medya');
-  }
+  medyaYukleLS(); // Medyaları localStorage'dan yükle
   return false;
 }
 function olcekle(){
@@ -1427,435 +2066,216 @@ function gorevRender(){
 }
 
 /* ═══ MEDYA / SLAYT ═══ */
-let slaytIdx=0, slaytTimer=null, aktifSlot=0;
+
+/* ═══ MEDYA SİSTEMİ ═══ */
+const MEDYA_KEY = 'fetih-medyalar';
+let slaytTimer = null;
+let slaytIdx = 0;
+let aktifSlot = 0;
+
+// Medyaları localStorage'a kaydet
+function medyaKaydet(){
+  try{
+    localStorage.setItem(MEDYA_KEY, JSON.stringify(V.medyalar));
+  }catch(e){ console.warn('Medya kaydedilemedi:', e); }
+}
+
+// Medyaları localStorage'dan yükle
+function medyaYukleLS(){
+  try{
+    const raw = localStorage.getItem(MEDYA_KEY);
+    if(raw){
+      V.medyalar = JSON.parse(raw).filter(m=>m && m.d);
+    }
+  }catch(e){
+    localStorage.removeItem(MEDYA_KEY);
+    V.medyalar = [];
+  }
+}
 
 function videoMu(m){ return m && m.video === true; }
 
 function tumMedyayiGizle(){
   ['mImg0','mImg1'].forEach(id=>{
     const e=document.getElementById(id);
-    e.src='';e.style.display='none';e.style.opacity='';e.style.transition='';
+    if(e){ e.src=''; e.style.display='none'; e.style.opacity=''; e.style.transition=''; }
   });
   const v=document.getElementById('mVideo');
-  v.pause();v.src='';v.style.display='none';
+  if(v){ v.pause(); v.src=''; v.style.display='none'; }
 }
 
 function medyaRender(){
+  medyaYukleLS(); // Her render'da localStorage'dan taze oku
   const var_=V.medyalar.length>0;
-  document.getElementById('mBos').style.display=var_?'none':'flex';
+  const bos=document.getElementById('mBos');
+  if(bos) bos.style.display=var_?'none':'flex';
   tumMedyayiGizle();
-  document.getElementById('mAlt').style.display='none';
-  document.getElementById('mSayac').style.display='none';
-  document.getElementById('mBar').style.display='none';
-  if(!var_)return;
+  ['mAlt','mSayac','mBar'].forEach(id=>{ const e=document.getElementById(id); if(e) e.style.display='none'; });
+  if(!var_) return;
   if(V.medyalar.length===1){
     const m=V.medyalar[0];
     if(videoMu(m)){
       const v=document.getElementById('mVideo');
-      v.src=m.d;v.style.display='block';v.play();
+      if(v){ v.src=m.d; v.style.display='block'; v.play(); }
     } else {
       const e=document.getElementById('mImg0');
-      e.src=m.d;e.style.display='block';
+      if(e){ e.src=m.d; e.style.display='block'; }
     }
-    if(m.b){document.getElementById('mAlt').textContent=m.b;document.getElementById('mAlt').style.display='block';}
+    const alt=document.getElementById('mAlt');
+    if(alt && m.b){ alt.textContent=m.b; alt.style.display='block'; }
     return;
   }
   slaytGoster(0);
 }
 
 function slaytGoster(idx){
-  if(!V.medyalar.length)return;
+  if(!V.medyalar.length) return;
   slaytIdx=((idx%V.medyalar.length)+V.medyalar.length)%V.medyalar.length;
   const m=V.medyalar[slaytIdx];
-
-  // Tüm medyayı gizle
   tumMedyayiGizle();
 
   if(videoMu(m)){
-    // VIDEO göster
     const v=document.getElementById('mVideo');
-    v.src=m.d;
-    v.style.display='block';
-    v.style.position='absolute';v.style.inset='0';
-    v.style.width='100%';v.style.height='100%';v.style.objectFit='contain';
-    v.play();
-    // Video bitince sonraki slayta geç
-    v.onended=()=>{ if(V.medyalar.length>1) slaytGoster(slaytIdx+1); };
-    // Progress bar videoyla senkron
+    if(v){
+      v.src=m.d; v.style.display='block';
+      v.style.position='absolute'; v.style.inset='0';
+      v.style.width='100%'; v.style.height='100%'; v.style.objectFit='contain';
+      v.play();
+      v.onended=()=>{ if(V.medyalar.length>1) slaytGoster(slaytIdx+1); };
+    }
     const bar=document.getElementById('mBar');
-    bar.style.display='none'; // video için bar yok, video süresi belli değil
+    if(bar) bar.style.display='none';
   } else {
-    // GÖRSEL göster — cross-fade
     const gelenSlot=aktifSlot;
     const gidenSlot=1-aktifSlot;
     const gelen=document.getElementById('mImg'+gelenSlot);
     const giden=document.getElementById('mImg'+gidenSlot);
-
-    gelen.src=m.d;
-    gelen.style.display='block';gelen.style.position='absolute';gelen.style.inset='0';
-    gelen.style.width='100%';gelen.style.height='100%';gelen.style.objectFit='contain';
-    gelen.style.opacity='0';gelen.style.transition='none';
-
-    setTimeout(()=>{
-      gelen.style.transition='opacity .7s ease';gelen.style.opacity='1';
-      if(giden.src){giden.style.transition='opacity .7s ease';giden.style.opacity='0';setTimeout(()=>{giden.style.display='none';},800);}
-      aktifSlot=gidenSlot;
-    },50);
-
+    if(gelen){
+      gelen.src=m.d;
+      gelen.style.display='block'; gelen.style.position='absolute'; gelen.style.inset='0';
+      gelen.style.width='100%'; gelen.style.height='100%'; gelen.style.objectFit='contain';
+      gelen.style.opacity='0'; gelen.style.transition='none';
+      setTimeout(()=>{
+        gelen.style.transition='opacity .7s ease'; gelen.style.opacity='1';
+        if(giden && giden.src){ giden.style.transition='opacity .7s ease'; giden.style.opacity='0'; setTimeout(()=>{ giden.style.display='none'; },800); }
+        aktifSlot=gidenSlot;
+      },50);
+    }
     const bar=document.getElementById('mBar');
-    bar.style.display='block';bar.style.transition='none';bar.style.width='0%';
-    setTimeout(()=>{bar.style.transition=`width ${V.medyaAralik}ms linear`;bar.style.width='100%';},100);
+    if(bar){
+      bar.style.display='block'; bar.style.transition='none'; bar.style.width='0%';
+      setTimeout(()=>{ bar.style.transition=`width ${V.medyaAralik}ms linear`; bar.style.width='100%'; },100);
+    }
   }
 
   const alt=document.getElementById('mAlt');
-  if(m.b){alt.textContent=m.b;alt.style.display='block';}else alt.style.display='none';
-
+  if(alt){ if(m.b){ alt.textContent=m.b; alt.style.display='block'; } else alt.style.display='none'; }
   const say=document.getElementById('mSayac');
-  say.textContent=(slaytIdx+1)+' / '+V.medyalar.length;say.style.display='block';
+  if(say){ say.textContent=(slaytIdx+1)+' / '+V.medyalar.length; say.style.display='block'; }
 }
 
 function slaytBaslat(){
-  if(!V.medyalar.length){toast('Önce görsel yükleyin.','#ef4444');return;}
-  slaytDurdur(); slaytGoster(0);
-  if(V.medyalar.length>1) slaytTimer=setInterval(()=>slaytGoster(slaytIdx+1),V.medyaAralik);
+  medyaYukleLS();
+  if(!V.medyalar.length){ toast('Önce görsel yükleyin.','#ef4444'); return; }
+  slaytDurdur();
+  slaytIdx=0; aktifSlot=0;
+  slaytGoster(0);
+  if(V.medyalar.length>1){
+    slaytTimer=setInterval(()=>{
+      slaytIdx=(slaytIdx+1)%V.medyalar.length;
+      slaytGoster(slaytIdx);
+    }, V.medyaAralik);
+  }
   toast('Slayt başladı!');
 }
-function slaytDurdur(){if(slaytTimer)clearInterval(slaytTimer); slaytTimer=null;}
+
+function slaytDurdur(){
+  if(slaytTimer){ clearInterval(slaytTimer); slaytTimer=null; }
+}
+
+function aralikGuncelle(){
+  V.medyaAralik=parseInt(document.getElementById('aralik').value)||8000;
+  if(slaytTimer){ slaytDurdur(); slaytBaslat(); }
+}
+
 function medyaTemizle(){
   slaytDurdur(); slaytIdx=0; aktifSlot=0;
   tumMedyayiGizle();
-  document.getElementById('mBos').style.display='flex';
-  document.getElementById('mSayac').style.display='none';
-  document.getElementById('mBar').style.display='none';
-  document.getElementById('mAlt').style.display='none';
+  ['mBos','mSayac','mBar','mAlt'].forEach((id,i)=>{
+    const e=document.getElementById(id);
+    if(e) e.style.display=i===0?'flex':'none';
+  });
   toast('Ekran temizlendi.');
 }
 
 function tumMedyalariSil(){
-  V.medyalar=[];
   slaytDurdur();
-  // localStorage'daki tüm medyayı sil
-  try{
-    localStorage.removeItem('etut-medya-dosya');
-    localStorage.removeItem('etut-medya');
-  }catch(e){}
+  V.medyalar=[];
+  localStorage.removeItem(MEDYA_KEY);
   medyaAdminRender();
   statsGuncelle();
   medyaTemizle();
-  lsKaydet();
   toast('Tüm görseller silindi!');
 }
-function aralikGuncelle(){
-  V.medyaAralik=parseInt(document.getElementById('aralik').value)||8000; lsKaydet();
-  if(slaytTimer){slaytDurdur();slaytBaslat();}
-}
 
-/* ═══ ADMİN İŞLEMLERİ ═══ */
-function tablolariRender(){
-  renderAkisListe();
-  document.getElementById('duyuruT').innerHTML=V.duyurular.map((d,i)=>
-    `<tr><td><span class="rozet r-yesil">${i+1}</span></td><td>${d}</td><td><button class="btn btn-sm btn-r btn-icon" onclick="duyuruSil(${i})">🗑️</button></td></tr>`).join('');
-  ['k','o','a'].forEach(g=>{
-    document.getElementById('y'+g+'T').innerHTML=(V.yemek[g]||[]).map((y,i)=>
-      `<tr><td style="width:26px"><span class="rozet r-yesil">${i+1}</span></td><td>${y}</td><td style="width:44px"><button class="btn btn-sm btn-r btn-icon" onclick="yemekSil('${g}',${i})">🗑️</button></td></tr>`).join('');
-  });
-  document.getElementById('sinavT').innerHTML=V.sinavlar.map((s,i)=>{
-    const diff=Math.ceil((new Date(s.t+'T09:00:00')-new Date())/864e5);
-    return`<tr><td><b>${s.a}</b></td><td>${s.t}</td><td><span class="rozet ${diff<30?'r-kirmizi':'r-altin'}">${diff>0?diff+' gün':'Geçti'}</span></td><td><button class="btn btn-sm btn-r btn-icon" onclick="sinavSil(${i})">🗑️</button></td></tr>`;
-  }).join('');
+function medyaSil(i){
+  slaytDurdur();
+  V.medyalar.splice(i,1);
+  medyaKaydet();
   medyaAdminRender();
+  statsGuncelle();
+  medyaTemizle();
+  toast('Görsel silindi.');
 }
 
 function medyaAdminRender(){
-  document.getElementById('medyaGrid').innerHTML=V.medyalar.map((m,i)=>`
+  medyaYukleLS();
+  const grid=document.getElementById('medyaGrid');
+  if(!grid) return;
+  grid.innerHTML=V.medyalar.map((m,i)=>`
     <div class="m-k">
       ${m.video
-        ? `<video src="${m.d}" style="width:100%;height:100%;object-fit:cover" muted></video><div class="title-tag">🎬 Video</div>`
-        : `<img src="${m.d}" alt="">`
-      }
+        ? `<video src="${m.d}" style="width:100%;height:100%;object-fit:cover" muted></video>`
+        : `<img src="${m.d}" alt="">`}
       <button class="m-sil" onclick="medyaSil(${i})">✕</button>
-      <button class="m-gos" onclick="slaytIdx=${i};slaytBaslat()">📺 Göster</button>
+      <button class="m-gos" onclick="slaytDurdur();slaytIdx=${i};slaytBaslat()">📺 Göster</button>
     </div>`).join('');
-}
-
-function statsGuncelle(){
-  document.getElementById('stMedya').textContent=V.medyalar.length;
-  document.getElementById('stDuyuru').textContent=V.duyurular.length;
-  document.getElementById('stAkis').textContent=V.akis.length;
-  document.getElementById('stYemek').textContent=V.yemek.k.length+V.yemek.o.length+V.yemek.a.length;
-}
-
-function formlariDoldur(){
-  document.getElementById('aAd').value=V.ad;
-  document.getElementById('aAlt').value=V.alt;
-  document.getElementById('aSlogan').value=V.slogan;
-  document.getElementById('aIkon').value=V.ikon;
-  document.getElementById('hSic').value=V.hava.si;
-  document.getElementById('hDur').value=V.hava.du;
-  document.getElementById('hIkon').value=V.hava.ic;
-  document.getElementById('nSehir').value=V.namazlar._sehir||'Istanbul';
-  document.getElementById('nUlke').value=V.namazlar._ulke||'Turkey';
-  document.getElementById('gImam').value=V.imam||'';
-  document.getElementById('gMuezzin').value=V.muezzin||'';
-  for(let i=1;i<=4;i++) document.getElementById('gY'+i).value=V.yemekci[i-1]||'';
-  document.getElementById('aralik').value=V.medyaAralik;
-  const ids=['pI','pG','pO','pIk','pA','pY'];
-  ids.forEach((id,i)=>document.getElementById(id).value=V.namazlar[i].t);
-  logoOnizle();
-}
-
-/* LOGO */
-function logoOnizle(){
-  const el=document.getElementById('logoOn');
-  if(V.logo)el.innerHTML=`<img src="${V.logo}" alt="Logo">`;
-  else el.innerHTML=`<span>${V.ikon}</span>`;
-}
-function logoYukle(e){
-  const f=e.target.files[0]; if(!f)return;
-  if(f.size>3*1024*1024){toast('Max 3MB','#ef4444');return;}
-  const r=new FileReader();
-  r.onload=ev=>{V.logo=ev.target.result;logoOnizle();tvRender();lsKaydet();toast('Logo yüklendi!');};
-  r.readAsDataURL(f);
-}
-function logoKaldir(){V.logo=null;logoOnizle();tvRender();lsKaydet();toast('Logo kaldırıldı.');}
-
-/* MEDYA */
-/* MEDYA */
-function urlIleEkle(){
-  let url = document.getElementById('medyaUrl').value.trim();
-  if(!url){ toast('URL boş olamaz','#ef4444'); return; }
-
-  // Google Drive linkini direkt linke çevir
-  const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-  if(driveMatch){
-    url = `https://drive.google.com/uc?export=view&id=${driveMatch[1]}`;
-  }
-
-  if(!url.startsWith('http')){ toast('Geçersiz URL','#ef4444'); return; }
-
-  V.medyalar.push({d: url, b: '', tip: 'url'});
-  document.getElementById('medyaUrl').value = '';
-  lsKaydet();
-  medyaAdminRender();
-  statsGuncelle();
-  toast('Görsel eklendi! Tüm cihazlarda görünecek ✓');
 }
 
 function medyaYukle(e){
   Array.from(e.target.files).forEach(f=>{
-    if(f.type.startsWith('image') && f.size>10*1024*1024){toast(f.name+' max 10MB olmalı (görsel)','#ef4444');return;}
-    if(f.size>200*1024*1024) toast('⚠️ Büyük video — yükleme yavaş olabilir','#f59e0b');
+    if(f.type.startsWith('image') && f.size>10*1024*1024){ toast(f.name+' max 10MB (görsel)','#ef4444'); return; }
+    if(f.size>200*1024*1024){ toast('⚠️ Çok büyük dosya','#f59e0b'); }
     const r=new FileReader();
     r.onload=ev=>{
       const video=f.type.startsWith('video');
-      V.medyalar.push({d:ev.target.result,b:'',video:video});
-      medyaAdminRender();statsGuncelle();
+      V.medyalar.push({d:ev.target.result, b:'', video:video});
+      medyaKaydet();
+      medyaAdminRender();
+      statsGuncelle();
+      toast(f.name+' yüklendi ✓');
     };
     r.readAsDataURL(f);
   });
   e.target.value='';
-  setTimeout(()=>{
-    // Medyaları localStorage'a yaz (base64 büyük olduğu için)
-    try{ localStorage.setItem('etut-medya', JSON.stringify(V.medyalar)); }catch(e){}
-    lsKaydet();
-    toast('Görsel(ler) yüklendi!');
-  },400);
 }
-function medyaSil(i){
-  V.medyalar.splice(i,1);
-  slaytDurdur();
+
+function urlIleEkle(){
+  let url=document.getElementById('medyaUrl') ? document.getElementById('medyaUrl').value.trim() : '';
+  if(!url){ toast('URL boş','#ef4444'); return; }
+  const driveMatch=url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if(driveMatch) url=`https://drive.google.com/uc?export=view&id=${driveMatch[1]}`;
+  if(!url.startsWith('http')){ toast('Geçersiz URL','#ef4444'); return; }
+  V.medyalar.push({d:url, b:'', video:false});
+  medyaKaydet();
+  if(document.getElementById('medyaUrl')) document.getElementById('medyaUrl').value='';
   medyaAdminRender();
   statsGuncelle();
-  medyaTemizle();
-  // localStorage'ı da güncelle
-  try{
-    if(V.medyalar.length === 0){
-      localStorage.removeItem('etut-medya-dosya');
-    } else {
-      const dosyalar = V.medyalar.filter(m=>m.tip!=='url');
-      localStorage.setItem('etut-medya-dosya', JSON.stringify(dosyalar));
-    }
-  }catch(e){}
-  lsKaydet();
+  toast('URL eklendi ✓');
 }
 
-/* AKIŞ — inline düzenleme */
-function renderAkisListe(){
-  const liste=document.getElementById('akisListe');
-  if(!liste||!liste.offsetParent)return; // görünür değilse atla
-  liste.innerHTML=V.akis.map((a,i)=>`
-    <div class="akis-satir-admin">
-      <input class="akis-inp akis-inp-saat" type="time" value="${a.s}"
-        onchange="akisGuncelle(${i},'s',this.value)" onblur="akisKaydetVeRender()">
-      <input class="akis-inp akis-inp-ikon" type="text" value="${a.i}"
-        onchange="akisGuncelle(${i},'i',this.value)" onblur="akisKaydetVeRender()">
-      <input class="akis-inp" type="text" value="${a.a}"
-        onchange="akisGuncelle(${i},'a',this.value)" onblur="akisKaydetVeRender()">
-      <div class="akis-btn-grup">
-        <button class="btn btn-sm btn-o btn-icon" onclick="akisTasi(${i},-1)" ${i===0?'disabled':''} title="Yukarı taşı">▲</button>
-        <button class="btn btn-sm btn-o btn-icon" onclick="akisTasi(${i},1)" ${i===V.akis.length-1?'disabled':''} title="Aşağı taşı">▼</button>
-        <button class="btn btn-sm btn-r btn-icon" onclick="akisSil(${i})" title="Sil">🗑️</button>
-      </div>
-    </div>`).join('');
-}
 
-function akisGuncelle(i,alan,deger){
-  if(alan==='s') V.akis[i].s=deger;
-  else if(alan==='i') V.akis[i].i=deger;
-  else if(alan==='a') V.akis[i].a=deger;
-}
-
-function akisKaydetVeRender(){
-  V.akis.sort((a,b)=>a.s.localeCompare(b.s));
-  renderAkisListe(); lsKaydet();
-  if(ekran==='tv') akisRender();
-}
-
-function akisTasi(i,yon){
-  const j=i+yon; if(j<0||j>=V.akis.length)return;
-  [V.akis[i],V.akis[j]]=[V.akis[j],V.akis[i]];
-  renderAkisListe(); lsKaydet();
-}
-
-function akisEkle(){
-  const s=document.getElementById('fSaat').value,a=document.getElementById('fAd').value.trim(),i=document.getElementById('fIkon').value||'📋';
-  if(!s||!a){toast('Saat ve etkinlik adı zorunlu','#ef4444');return;}
-  V.akis.push({s,a,i}); V.akis.sort((x,y)=>x.s.localeCompare(y.s));
-  document.getElementById('fAd').value='';
-  renderAkisListe(); statsGuncelle(); lsKaydet();
-  toast('Etkinlik eklendi!');
-}
-function akisSil(i){V.akis.splice(i,1);renderAkisListe();statsGuncelle();lsKaydet();}
-
-/* DUYURU */
-function duyuruEkle(){
-  const m=document.getElementById('duyuruMetin').value.trim(); if(!m)return;
-  V.duyurular.push(m); document.getElementById('duyuruMetin').value='';
-  tablolariRender(); statsGuncelle(); lsKaydet();
-}
-function duyuruSil(i){V.duyurular.splice(i,1);tablolariRender();statsGuncelle();lsKaydet();}
-
-/* YEMEK */
-function yemekEkle(g){
-  const el=document.getElementById('y'+g);
-  if(!el){toast('Input bulunamadi','#ef4444');return;}
-  const v=el.value.trim(); if(!v){toast('Lütfen bir şey yazın','#ef4444');return;}
-  if(!V.yemek[g]) V.yemek[g]=[];
-  V.yemek[g].push(v); el.value='';
-  // Sadece yemek tablosunu güncelle
-  ['k','o','a'].forEach(og=>{
-    const t=document.getElementById('y'+og+'T');
-    if(t) t.innerHTML=(V.yemek[og]||[]).map((y,i)=>
-      `<tr><td style="width:26px"><span class="rozet r-yesil">${i+1}</span></td><td>${y}</td><td style="width:44px"><button class="btn btn-sm btn-r btn-icon" onclick="yemekSil('${og}',${i})">🗑️</button></td></tr>`).join('');
-  });
-  statsGuncelle(); lsKaydet(); yemekRender();
-  toast(v+' eklendi!');
-}
-function yemekSil(g,i){V.yemek[g].splice(i,1);tablolariRender();statsGuncelle();lsKaydet();}
-
-/* SINAV */
-function sinavEkle(){
-  const a=document.getElementById('sAd').value.trim(),t=document.getElementById('sTarih').value;
-  if(!a||!t)return;
-  V.sinavlar.push({a,t}); document.getElementById('sAd').value=''; document.getElementById('sTarih').value='';
-  tablolariRender(); statsGuncelle(); lsKaydet();
-}
-function sinavSil(i){V.sinavlar.splice(i,1);if(V.aktifSinav>=V.sinavlar.length)V.aktifSinav=0;tablolariRender();statsGuncelle();lsKaydet();}
-
-/* GÖREV */
-function gorevKaydet(){
-  V.imam=document.getElementById('gImam').value.trim();
-  V.muezzin=document.getElementById('gMuezzin').value.trim();
-  V.yemekci=[1,2,3].map(i=>document.getElementById('gY'+i).value.trim());
-  gorevRender(); lsKaydet(); toast('Görevliler kaydedildi!');
-}
-
-/* NAMAZ */
-function namazManuel(){
-  const on=document.getElementById('namazM').checked;
-  document.getElementById('namazMF').style.opacity=on?'1':'.3';
-  document.getElementById('namazMF').style.pointerEvents=on?'auto':'none';
-}
-function namazManuelKaydet(){
-  const ids=['pI','pG','pO','pIk','pA','pY'];
-  ids.forEach((id,i)=>V.namazlar[i].t=document.getElementById(id).value);
-  namazRender(); lsKaydet(); toast('Vakitler kaydedildi!');
-}
-async function namazCek(){
-  const sehir=document.getElementById('nSehir').value.trim()||'Istanbul';
-  const ulke=document.getElementById('nUlke').value.trim()||'Turkey';
-  document.getElementById('namazSt').textContent='Çekiliyor…';
-  try{
-    const r=await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(sehir)}&country=${encodeURIComponent(ulke)}&method=13`);
-    const j=await r.json();
-    if(j.code===200&&j.data?.timings){
-      const t=j.data.timings;
-      V.namazlar=[{n:'İmsak',t:t.Fajr},{n:'Güneş',t:t.Sunrise},{n:'Öğle',t:t.Dhuhr},{n:'İkindi',t:t.Asr},{n:'Akşam',t:t.Maghrib},{n:'Yatsı',t:t.Isha}];
-      V.namazlar._sehir=sehir; V.namazlar._ulke=ulke;
-      const ids=['pI','pG','pO','pIk','pA','pY'];
-      ids.forEach((id,i)=>document.getElementById(id).value=V.namazlar[i].t);
-      namazRender();
-      document.getElementById('namazSt').textContent='Güncellendi ✓';
-      document.getElementById('namazNot').textContent='Son: '+new Date().toLocaleTimeString('tr-TR')+' — '+sehir;
-      toast('Namaz vakitleri güncellendi!');
-    }else toast('Şehir bulunamadı','#ef4444');
-  }catch{toast('Bağlantı hatası','#ef4444');}
-}
-
-/* AYAR */
-function ayarKaydet(){
-  V.ad=document.getElementById('aAd').value||V.ad;
-  V.alt=document.getElementById('aAlt').value||V.alt;
-  V.slogan=document.getElementById('aSlogan').value||V.slogan;
-  V.ikon=document.getElementById('aIkon').value||V.ikon;
-  tvRender(); lsKaydet(); toast('Ayarlar kaydedildi!');
-}
-function havaKaydet(){
-  V.hava={si:document.getElementById('hSic').value,du:document.getElementById('hDur').value,ic:document.getElementById('hIkon').value};
-  document.getElementById('tvWI').textContent=V.hava.ic;
-  document.getElementById('tvWT').textContent=V.hava.si;
-  document.getElementById('tvWD').textContent=V.hava.du;
-  lsKaydet(); toast('Hava durumu kaydedildi!');
-}
-function hepsiniKaydet(){
-  if(ekran==='admin'){
-    // Medyaları geçici olarak sakla
-    const mevcutMedyalar = V.medyalar;
-    ayarKaydet();
-    havaKaydet();
-    // Medyaları geri koy (ayarKaydet sırasında kaybolmasın)
-    V.medyalar = mevcutMedyalar;
-  }
-  tvRender(); lsKaydet(); toast('Kaydedildi! ✓');
-}
-
-/* ═══ BAŞLANGIÇ ═══ */
-// Önce localStorage'dan yükle
-V.logo=null; // Logo yönetim panelinden yükleyin
-
-lsYukle(); // Medyaları localStorage'dan yükle
-tvRender();
-olcekle();
-tik();
-setInterval(tik,1000);
-havaGetir();
-setInterval(havaGetir,10*60*1000);
-
-(async()=>{
-  try{
-    const r=await fetch('https://api.aladhan.com/v1/timingsByCity?city=Istanbul&country=Turkey&method=13');
-    const j=await r.json();
-    if(j.code===200&&j.data?.timings){
-      const t=j.data.timings;
-      V.namazlar=[{n:'İmsak',t:t.Fajr},{n:'Güneş',t:t.Sunrise},{n:'Öğle',t:t.Dhuhr},{n:'İkindi',t:t.Asr},{n:'Akşam',t:t.Maghrib},{n:'Yatsı',t:t.Isha}];
-      namazRender();
-    }
-  }catch{}
-})();
 </script>
-
-<!-- Firebase SDK — body sonunda yükleniyor, böylece firebase nesnesi hazır -->
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
 <script>
 // Firebase hazır olunca başlat
