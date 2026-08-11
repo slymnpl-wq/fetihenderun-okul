@@ -28,13 +28,13 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Nunito',sans-serif
    TV — 16:9 SABİT TUVAL + SCALE
 ════════════════════════════════════════ */
 #tv-outer{
-  display:flex;
+  display:none;
   width:100vw;height:100vh;
   overflow:hidden;
   background:#000;
   align-items:center;justify-content:center;
 }
-#tv-outer.on{display:flex} /* her zaman flex */
+#tv-outer.on{display:flex}
 
 /* 1920×1080 sabit tuval — JS ile scale edilir */
 #tv-canvas{
@@ -1124,6 +1124,7 @@ const FB_CONFIG = {
 // Firebase başlat
 let fbApp, fbDb, fbRef;
 let fbHazir = false;
+let fbIlkVeriGeldi = false; // Firebase'den ilk snapshot gelene kadar true olmaz
 let sonYazilanVeri = null;
 
 function firebaseBaslat(){
@@ -1141,6 +1142,7 @@ function firebaseBaslat(){
     // TV: gerçek zamanlı dinle — veri değişince otomatik güncelle
     fbRef.on('value', (snapshot) => {
       const gelenVeri = snapshot.val();
+      fbIlkVeriGeldi = true; // Artık gerçek durumu biliyoruz (boş dahi olsa), kayıt güvenli
       if(!gelenVeri) return;
       const mevcutLogo = V.logo;
       // Medyaları koru — Firebase medyaları silmesin
@@ -1166,6 +1168,7 @@ function firebaseBaslat(){
 
 function lsKaydet(){
   if(!fbHazir){ console.warn('Firebase henüz hazır değil'); return; }
+  if(!fbIlkVeriGeldi){ console.warn('Firebase senkronizasyonu tamamlanmadı — kayıt iptal edildi (veri kaybını önlemek için)'); return; }
   try{
     const kopya = JSON.parse(JSON.stringify(V));
     delete kopya.logo; // Logo büyük, Firebase'e gönderme
@@ -1544,60 +1547,36 @@ let rssHaberler = [];
 let rssIdx = 0;
 let rssTimer = null;
 let rssFetchTimer = null;
+let rssDenendi = false; // ilk deneme tamamlandı mı (başarılı/başarısız fark etmez)
 
-// RSS2JSON API ile haber çek (CORS sorunu yok)
-const RSS_KAYNAKLAR = [
-  {url:'https://www.ntv.com.tr/rss', ad:'NTV'},
-  {url:'https://www.ntv.com.tr/spor/rss', ad:'NTV Spor'},
-];
+// Kendi Cloudflare Worker'ınızın RSS proxy endpoint'i.
+// Worker URL'niz farklıysa BURAYI güncelleyin.
+const RSS_WORKER_URL = 'https://lively-union-f56d.slymnpl.workers.dev/';
 
-const RSS_PROXYLER = [
-  url => `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`,
-  url => `https://corsproxy.io/?${encodeURIComponent(url)}`,
-  url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
-];
-
-async function rssXmlCek(rssUrl, kaynak){
-  for(const proxyFn of RSS_PROXYLER){
-    try{
-      const resp = await fetch(proxyFn(rssUrl), {signal: AbortSignal.timeout(8000)});
-      if(!resp.ok) continue;
-      const text = resp.headers.get('content-type')?.includes('json')
-        ? (await resp.json()).contents
-        : await resp.text();
-      if(!text || text.length < 100) continue;
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(text, 'text/xml');
-      const items = doc.querySelectorAll('item');
-      const haberler = [];
-      items.forEach(item=>{
-        const baslik = item.querySelector('title')?.textContent?.trim() || '';
-        const ozet = (item.querySelector('description')?.textContent?.trim() || '')
-          .replace(/<[^>]+>/g,'').trim().substring(0,180);
-        if(baslik && baslik.length > 5) haberler.push({b:baslik, o:ozet, k:kaynak});
-      });
-      if(haberler.length > 0){
-        console.log('RSS başarılı:', kaynak, haberler.length, 'haber');
-        return haberler;
-      }
-    }catch(e){ /* proxy başarısız, sonrakini dene */ }
-  }
-  return [];
-}
+// Worker'daki RSS_KAYNAKLAR anahtarları ile eşleşen görünen adlar
+const RSS_KAYNAK_ADLARI = { gundem:'NTV Gündem', ekonomi:'NTV Ekonomi' };
 
 async function rssCek(){
-  const yeniHaberler = [];
-  for(const kaynak of RSS_KAYNAKLAR){
-    const haberler = await rssXmlCek(kaynak.url, kaynak.ad);
-    yeniHaberler.push(...haberler);
+  try{
+    const resp = await fetch(RSS_WORKER_URL, {signal: AbortSignal.timeout(8000)});    if(!resp.ok) throw new Error('Worker RSS isteği başarısız: '+resp.status);
+    const data = await resp.json();
+    if(!data.ok) throw new Error(data.hata||'Bilinmeyen worker hatası');
+    const yeniHaberler = [];
+    for(const [anahtar, itemler] of Object.entries(data.kaynaklar||{})){
+      const kaynakAdi = RSS_KAYNAK_ADLARI[anahtar] || anahtar;
+      (itemler||[]).forEach(h => yeniHaberler.push({b:h.b, o:h.o, k:kaynakAdi}));
+    }
+    if(yeniHaberler.length > 0){
+      rssHaberler = yeniHaberler;
+      rssIdx = 0;
+      console.log('RSS (worker üzerinden) güncellendi, toplam:', rssHaberler.length);
+    } else {
+      console.warn('Worker haber döndürmedi — muhtemelen kaynak RSS boş ya da worker güncellenmedi');
+    }
+  }catch(e){
+    console.warn('RSS worker isteği başarısız:', e.message, '— elle girilen haberler (varsa) gösterilecek');
   }
-  if(yeniHaberler.length > 0){
-    rssHaberler = yeniHaberler;
-    rssIdx = 0;
-    console.log('RSS güncellendi toplam:', rssHaberler.length);
-  } else {
-    console.warn('Hiçbir proxy çalışmadı — varsayılan haberler gösterilecek');
-  }
+  rssDenendi = true;
 }
 
 function haberGoster(){
@@ -1609,7 +1588,9 @@ function haberGoster(){
   const tumHaberler = [...manuelHaberler, ...rssHaberler];
   
   if(!tumHaberler.length){
-    el.innerHTML = '<div class="haber-item"><div class="haber-baslik">📡 Haberler Yükleniyor...</div></div>';
+    el.innerHTML = rssDenendi
+      ? '<div class="haber-item"><div class="haber-baslik">📡 Şu an gösterilecek haber yok</div></div>'
+      : '<div class="haber-item"><div class="haber-baslik">📡 Haberler Yükleniyor...</div></div>';
     return;
   }
   
@@ -1696,10 +1677,15 @@ function akisVurgula(now){
     if(cur>=start&&cur<end){el.classList.add('aktif');aktifIdx=i;}
     else if(cur>=end)el.classList.add('gecti');
   });
-  // Aktif satiri ortaya kaydir
+  // Aktif satırı kendi listesi içinde ortala (sayfayı DEĞİL — scrollIntoView
+  // bazı tarayıcılarda dış konteynerlere/sayfaya da sızıp başlığı kaydırıyordu)
   if(aktifIdx>=0 && satirlar[aktifIdx]){
     const liste=document.getElementById('tvAkis');
-    satirlar[aktifIdx].scrollIntoView({block:'center',behavior:'smooth'});
+    const el=satirlar[aktifIdx];
+    if(liste){
+      const hedefTop = el.offsetTop - (liste.clientHeight/2) + (el.clientHeight/2);
+      liste.scrollTo({top: Math.max(0,hedefTop), behavior:'smooth'});
+    }
   }
 }
 
@@ -1789,6 +1775,227 @@ function gorevRender(){
     const el=document.getElementById('tvY'+i);
     if(el) el.textContent=(V.yemekci&&V.yemekci[i-1])||'—';
   }
+}
+
+/* ═══ YÖNETİM PANELİ — FORM / TABLO / KAYIT FONKSİYONLARI ═══
+   Not: Bu blok eksikti (HTML'den çağrılıyor ama tanımlı değildi).
+   "Yönetim" butonuna basınca formlariDoldur() undefined hatası
+   verip paneli açılışta durduruyordu — asıl kırılma buradaydı. */
+
+function statsGuncelle(){
+  const set=(id,val)=>{const el=document.getElementById(id); if(el) el.textContent=val;};
+  set('stMedya', V.medyalar.length);
+  set('stDuyuru', V.duyurular.length);
+  set('stAkis', V.akis.length);
+  set('stYemek', V.yemek.k.length + V.yemek.o.length + V.yemek.a.length);
+}
+
+function formlariDoldur(){
+  const setVal=(id,val)=>{const el=document.getElementById(id); if(el) el.value=val??'';};
+  setVal('aAd', V.ad); setVal('aAlt', V.alt); setVal('aSlogan', V.slogan); setVal('aIkon', V.ikon);
+  setVal('hSic', V.hava.si); setVal('hDur', V.hava.du); setVal('hIkon', V.hava.ic);
+  setVal('gImam', V.imam); setVal('gMuezzin', V.muezzin);
+  setVal('gY1', V.yemekci[0]); setVal('gY2', V.yemekci[1]); setVal('gY3', V.yemekci[2]);
+  const logoOn=document.getElementById('logoOn');
+  if(logoOn) logoOn.innerHTML = V.logo ? `<img src="${V.logo}" style="width:100%;height:100%;object-fit:contain">` : `<span>${V.ikon||'🏫'}</span>`;
+  const pMap={pI:0,pG:1,pO:2,pIk:3,pA:4,pY:5};
+  Object.keys(pMap).forEach(id=>setVal(id, V.namazlar[pMap[id]] ? V.namazlar[pMap[id]].t : ''));
+  medyaAdminRender();
+}
+
+function tablolariRender(){
+  const akisEl=document.getElementById('akisListe');
+  if(akisEl){
+    akisEl.innerHTML = V.akis.length ? V.akis.map((a,i)=>`
+      <div style="display:flex;align-items:center;gap:9px;background:var(--ac2);border:1px solid var(--ab2);border-radius:8px;padding:7px 10px">
+        <span style="font-family:'JetBrains Mono';font-size:11px;color:var(--ag);min-width:44px">${a.s}</span>
+        <span style="font-size:15px">${a.i}</span>
+        <span style="flex:1;font-size:12px;color:var(--at)">${a.a}</span>
+        <button class="btn btn-r btn-sm" onclick="akisSil(${i})">✕</button>
+      </div>`).join('') : '<p style="font-size:11px;color:var(--at3)">Henüz etkinlik eklenmedi.</p>';
+  }
+  const duyuruEl=document.getElementById('duyuruT');
+  if(duyuruEl) duyuruEl.innerHTML = V.duyurular.map((d,i)=>
+    `<tr><td>${i+1}</td><td>${d}</td><td><button class="btn btn-r btn-sm" onclick="duyuruSil(${i})">✕</button></td></tr>`).join('');
+  const haberEl=document.getElementById('haberT');
+  if(haberEl) haberEl.innerHTML = V.haberler.map((h,i)=>
+    `<tr><td>${h.b||''}</td><td>${h.o||''}</td><td><button class="btn btn-r btn-sm" onclick="haberSil(${i})">✕</button></td></tr>`).join('');
+  [['k','ykT'],['o','yoT'],['a','yaT']].forEach(([tip,id])=>{
+    const el=document.getElementById(id);
+    if(el) el.innerHTML = V.yemek[tip].map((y,i)=>
+      `<tr><td>${y}</td><td style="text-align:right"><button class="btn btn-r btn-sm" onclick="yemekSil('${tip}',${i})">✕</button></td></tr>`).join('');
+  });
+  const sinavEl=document.getElementById('sinavT');
+  if(sinavEl) sinavEl.innerHTML = V.sinavlar.map((s,i)=>{
+    const kalan=Math.max(0,Math.ceil((new Date(s.t)-new Date())/864e5));
+    return `<tr><td>${s.a}</td><td>${s.t}</td><td>${kalan} gün</td><td><button class="btn btn-r btn-sm" onclick="sinavSil(${i})">✕</button></td></tr>`;
+  }).join('');
+}
+
+/* ── Akış ── */
+function akisEkle(){
+  const saat=document.getElementById('fSaat').value;
+  const ad=document.getElementById('fAd').value.trim();
+  const ikon=document.getElementById('fIkon').value.trim()||'📋';
+  if(!saat||!ad){ toast('Saat ve etkinlik adı gerekli','#ef4444'); return; }
+  V.akis.push({s:saat,i:ikon,a:ad});
+  V.akis.sort((a,b)=>a.s.localeCompare(b.s));
+  document.getElementById('fAd').value='';
+  tablolariRender(); statsGuncelle(); lsKaydet();
+  toast('Etkinlik eklendi ✓');
+}
+function akisSil(i){ V.akis.splice(i,1); tablolariRender(); statsGuncelle(); lsKaydet(); toast('Etkinlik silindi.'); }
+
+/* ── Duyuru ── */
+function duyuruEkle(){
+  const el=document.getElementById('duyuruMetin');
+  const metin=el.value.trim();
+  if(!metin){ toast('Duyuru metni boş','#ef4444'); return; }
+  V.duyurular.push(metin);
+  el.value='';
+  tablolariRender(); statsGuncelle(); lsKaydet();
+  toast('Duyuru eklendi ✓');
+}
+function duyuruSil(i){ V.duyurular.splice(i,1); tablolariRender(); statsGuncelle(); lsKaydet(); toast('Duyuru silindi.'); }
+
+/* ── Haber (manuel) ── */
+function haberEkle(){
+  const b=document.getElementById('hbBaslik').value.trim();
+  const o=document.getElementById('hbOzet').value.trim();
+  const k=document.getElementById('hbKaynak').value.trim();
+  if(!b && !o){ toast('Başlık veya özet girin','#ef4444'); return; }
+  V.haberler.push({b,o,k});
+  document.getElementById('hbBaslik').value='';
+  document.getElementById('hbOzet').value='';
+  document.getElementById('hbKaynak').value='';
+  tablolariRender(); lsKaydet();
+  toast('Haber eklendi ✓');
+}
+function haberSil(i){ V.haberler.splice(i,1); tablolariRender(); lsKaydet(); toast('Haber silindi.'); }
+
+/* ── Yemek ── */
+function yemekEkle(tip){
+  const idMap={k:'yk',o:'yo',a:'ya'};
+  const el=document.getElementById(idMap[tip]);
+  const val=el.value.trim();
+  if(!val){ toast('Yemek adı boş','#ef4444'); return; }
+  V.yemek[tip].push(val);
+  el.value='';
+  tablolariRender(); statsGuncelle(); lsKaydet();
+  toast('Yemek eklendi ✓');
+}
+function yemekSil(tip,i){ V.yemek[tip].splice(i,1); tablolariRender(); statsGuncelle(); lsKaydet(); toast('Yemek silindi.'); }
+
+/* ── Sınav ── */
+function sinavEkle(){
+  const ad=document.getElementById('sAd').value.trim();
+  const tarih=document.getElementById('sTarih').value;
+  if(!ad||!tarih){ toast('Sınav adı ve tarih gerekli','#ef4444'); return; }
+  V.sinavlar.push({a:ad,t:tarih});
+  document.getElementById('sAd').value='';
+  document.getElementById('sTarih').value='';
+  tablolariRender(); lsKaydet(); cdTabsRender();
+  toast('Sınav eklendi ✓');
+}
+function sinavSil(i){
+  V.sinavlar.splice(i,1);
+  if(V.aktifSinav>=V.sinavlar.length) V.aktifSinav=0;
+  tablolariRender(); lsKaydet(); cdTabsRender();
+  toast('Sınav silindi.');
+}
+
+/* ── Görevliler (manuel) ──
+   NOT: gorevleriOtomatikYukle() her tvRender() çağrısında imam/müezzin/
+   yemekçiyi otomatik gün rotasyonundan alıp bu alanların üzerine yazıyor.
+   Yani bu formdan kaydedilen değerler bir sonraki ekran yenilemesinde
+   otomatik listeyle değiştirilecek. Kalıcı olmasını istiyorsanız
+   gorevleriOtomatikYukle() içindeki otomatik atamayı kapatmamız gerekir. */
+function gorevKaydet(){
+  V.imam=document.getElementById('gImam').value.trim();
+  V.muezzin=document.getElementById('gMuezzin').value.trim();
+  V.yemekci=[
+    document.getElementById('gY1').value.trim(),
+    document.getElementById('gY2').value.trim(),
+    document.getElementById('gY3').value.trim(),
+  ];
+  gorevRender();
+  lsKaydet();
+  toast('Görevliler kaydedildi ✓');
+}
+
+/* ── Namaz ── */
+function namazManuel(){
+  const chk=document.getElementById('namazM');
+  const wrap=document.getElementById('namazMF');
+  if(!chk||!wrap) return;
+  wrap.style.opacity = chk.checked ? '1' : '.3';
+  wrap.style.pointerEvents = chk.checked ? 'auto' : 'none';
+}
+function namazManuelKaydet(){
+  const ids=[['pI','İmsak'],['pG','Güneş'],['pO','Öğle'],['pIk','İkindi'],['pA','Akşam'],['pY','Yatsı']];
+  V.namazlar = ids.map(([id,ad])=>({n:ad, t:document.getElementById(id).value || '--:--'}));
+  namazRender(); lsKaydet();
+  toast('Namaz vakitleri kaydedildi ✓');
+}
+async function namazCek(){
+  const sehir=document.getElementById('nSehir').value.trim()||'Istanbul';
+  const ulke=document.getElementById('nUlke').value.trim()||'Turkey';
+  try{
+    const r=await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(sehir)}&country=${encodeURIComponent(ulke)}&method=13`);
+    const j=await r.json();
+    if(j.code===200 && j.data?.timings){
+      const t=j.data.timings;
+      V.namazlar=[{n:'İmsak',t:t.Fajr},{n:'Güneş',t:t.Sunrise},{n:'Öğle',t:t.Dhuhr},{n:'İkindi',t:t.Asr},{n:'Akşam',t:t.Maghrib},{n:'Yatsı',t:t.Isha}];
+      namazRender(); formlariDoldur(); lsKaydet();
+      toast('Namaz vakitleri çekildi ✓');
+    } else { toast('Namaz vakitleri alınamadı','#ef4444'); }
+  }catch(e){ toast('Bağlantı hatası','#ef4444'); }
+}
+
+/* ── Logo / Kurum bilgisi / Hava ── */
+function logoYukle(e){
+  const f=e.target.files[0];
+  if(!f) return;
+  if(f.size>3*1024*1024){ toast('Logo max 3MB','#ef4444'); return; }
+  const r=new FileReader();
+  r.onload=ev=>{ V.logo=ev.target.result; formlariDoldur(); tvRender(); lsKaydet(); toast('Logo yüklendi ✓'); };
+  r.readAsDataURL(f);
+  e.target.value='';
+}
+function logoKaldir(){ V.logo=null; formlariDoldur(); tvRender(); lsKaydet(); toast('Logo kaldırıldı.'); }
+
+function ayarKaydet(){
+  V.ad=document.getElementById('aAd').value.trim()||V.ad;
+  V.alt=document.getElementById('aAlt').value.trim()||V.alt;
+  V.slogan=document.getElementById('aSlogan').value.trim()||V.slogan;
+  V.ikon=document.getElementById('aIkon').value.trim()||V.ikon;
+  tvRender(); lsKaydet();
+  toast('Kurum bilgileri kaydedildi ✓');
+}
+
+function havaKaydet(){
+  const sic=document.getElementById('hSic').value.trim();
+  const dur=document.getElementById('hDur').value.trim();
+  const ikon=document.getElementById('hIkon').value.trim();
+  if(sic) V.hava.si=sic;
+  if(dur) V.hava.du=dur;
+  if(ikon) V.hava.ic=ikon;
+  tvRender(); lsKaydet();
+  toast('Hava durumu kaydedildi ✓');
+}
+
+/* ── Hepsini Kaydet (üst bar butonu) ── */
+function hepsiniKaydet(){
+  V.ad=document.getElementById('aAd')?.value.trim()||V.ad;
+  V.alt=document.getElementById('aAlt')?.value.trim()||V.alt;
+  V.slogan=document.getElementById('aSlogan')?.value.trim()||V.slogan;
+  V.ikon=document.getElementById('aIkon')?.value.trim()||V.ikon;
+  const hSic=document.getElementById('hSic'); if(hSic?.value.trim()) V.hava.si=hSic.value.trim();
+  const hDur=document.getElementById('hDur'); if(hDur?.value.trim()) V.hava.du=hDur.value.trim();
+  const hIkon=document.getElementById('hIkon'); if(hIkon?.value.trim()) V.hava.ic=hIkon.value.trim();
+  tvRender();
+  lsKaydet();
+  toast('Tüm değişiklikler kaydedildi ✓');
 }
 
 /* ═══ MEDYA / SLAYT ═══ */
