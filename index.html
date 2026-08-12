@@ -1553,19 +1553,29 @@ let rssDenendi = false; // ilk deneme tamamlandı mı (başarılı/başarısız 
 // Worker URL'niz farklıysa BURAYI güncelleyin.
 const RSS_WORKER_URL = 'https://lively-union-f56d.slymnpl.workers.dev/';
 
-// Worker'daki RSS_KAYNAKLAR anahtarları ile eşleşen görünen adlar
-const RSS_KAYNAK_ADLARI = { gundem:'NTV Gündem', ekonomi:'NTV Ekonomi' };
+// Worker'daki kaynak anahtarlarıyla eşleşen görünen adlar + kategori ikonu/rengi
+const RSS_KAYNAK_BILGI = {
+  gundem: { ad:'NTV Gündem', ikon:'📰', renk:'#3b6ea5' },
+  spor:   { ad:'Spor',       ikon:'⚽', renk:'#1a8f4c' },
+};
 
 async function rssCek(){
   try{
-    const resp = await fetch(RSS_WORKER_URL, {signal: AbortSignal.timeout(8000)});    if(!resp.ok) throw new Error('Worker RSS isteği başarısız: '+resp.status);
+    const resp = await fetch(RSS_WORKER_URL, {signal: AbortSignal.timeout(8000)});
+    if(!resp.ok) throw new Error('Worker RSS isteği başarısız: '+resp.status);
     const data = await resp.json();
     if(!data.ok) throw new Error(data.hata||'Bilinmeyen worker hatası');
+
+    // Kategorileri ayrı ayrı hazırla, sonra 1 gündem - 1 spor şeklinde iç içe geçir
+    const gundem = (data.kaynaklar?.gundem||[]).map(h=>({...h, kat:'gundem'}));
+    const spor   = (data.kaynaklar?.spor||[]).map(h=>({...h, kat:'spor'}));
     const yeniHaberler = [];
-    for(const [anahtar, itemler] of Object.entries(data.kaynaklar||{})){
-      const kaynakAdi = RSS_KAYNAK_ADLARI[anahtar] || anahtar;
-      (itemler||[]).forEach(h => yeniHaberler.push({b:h.b, o:h.o, k:kaynakAdi}));
+    const maxLen = Math.max(gundem.length, spor.length);
+    for(let i=0;i<maxLen;i++){
+      if(gundem[i]) yeniHaberler.push(gundem[i]);
+      if(spor[i]) yeniHaberler.push(spor[i]);
     }
+
     if(yeniHaberler.length > 0){
       rssHaberler = yeniHaberler;
       rssIdx = 0;
@@ -1582,29 +1592,42 @@ async function rssCek(){
 function haberGoster(){
   const el = document.getElementById('tvHaberBant');
   if(!el) return;
-  
+
   // Manuel haberler varsa onları da ekle
-  const manuelHaberler = V.haberler || [];
+  const manuelHaberler = (V.haberler||[]).map(h=>({...h, kat:'manuel'}));
   const tumHaberler = [...manuelHaberler, ...rssHaberler];
-  
+
   if(!tumHaberler.length){
     el.innerHTML = rssDenendi
       ? '<div class="haber-item"><div class="haber-baslik">📡 Şu an gösterilecek haber yok</div></div>'
       : '<div class="haber-item"><div class="haber-baslik">📡 Haberler Yükleniyor...</div></div>';
     return;
   }
-  
+
   const h = tumHaberler[rssIdx % tumHaberler.length];
-  
+  const bilgi = RSS_KAYNAK_BILGI[h.kat] || { ad:h.k||'Haber', ikon:'📌', renk:'#8a6d3b' };
+
   // Fade efekti
   el.style.opacity = '0';
   el.style.transition = 'opacity .5s ease';
   setTimeout(()=>{
     el.innerHTML = `
-      <div class="haber-item" style="height:100%;display:flex;flex-direction:column;justify-content:center">
-        ${h.b ? `<div class="haber-baslik" style="font-size:12px;margin-bottom:6px">📌 ${h.b}</div>` : ''}
-        <div class="haber-ozet" style="font-size:11px;line-height:1.6">${h.o}</div>
-        ${h.k ? `<div class="haber-kaynak" style="margin-top:6px">— ${h.k}</div>` : ''}
+      <div class="haber-item haber-gorsel-item" style="height:100%;display:flex;flex-direction:column;overflow:hidden;padding:0;border-left:4px solid ${bilgi.renk}">
+        <div style="display:flex;gap:0;height:100%">
+          ${h.img
+            ? `<div style="flex-shrink:0;width:110px;align-self:stretch;overflow:hidden;background:var(--card2)">
+                 <img src="${h.img}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.style.display='none'">
+               </div>`
+            : `<div style="flex-shrink:0;width:110px;align-self:stretch;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:38px">${bilgi.ikon}</div>`
+          }
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:9px 12px">
+            <div style="display:inline-flex;align-items:center;gap:5px;background:${bilgi.renk};color:#fff;font-size:9px;font-weight:800;padding:2px 8px;border-radius:20px;width:fit-content;margin-bottom:5px;letter-spacing:.3px">
+              ${bilgi.ikon} ${bilgi.ad.toUpperCase()}
+            </div>
+            <div class="haber-baslik" style="font-size:13px;margin-bottom:5px;line-height:1.35">${h.b}</div>
+            <div class="haber-ozet" style="font-size:11px;line-height:1.55;overflow:hidden;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical">${h.o}</div>
+          </div>
+        </div>
       </div>`;
     el.style.opacity = '1';
     rssIdx = (rssIdx + 1) % tumHaberler.length;
@@ -1616,7 +1639,7 @@ function haberRender(){
   haberGoster();
   // 10sn'de bir değiştir
   if(rssTimer) clearInterval(rssTimer);
-  rssTimer = setInterval(haberGoster, 10000);
+  rssTimer = setInterval(haberGoster, 14000);
 }
 
 async function rssBaslat(){
